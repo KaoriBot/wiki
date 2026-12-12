@@ -18,6 +18,10 @@
   "appearance": {
     "default": "dark"
   },
+  "thumbnails": {
+    "appearance": "light",
+    "background": "/logo/og-background.png"
+  },
   "navigation": {
     "languages": [
       {
