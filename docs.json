@@ -20,7 +20,12 @@
   },
   "thumbnails": {
     "appearance": "light",
-    "background": "/logo/og-background.png"
+    "background": "/logo/og-background-light.png"
+  },
+  "seo": {
+    "metatags": {
+      "theme-color": "#5DADE2"
+    }
   },
   "navigation": {
     "languages": [
