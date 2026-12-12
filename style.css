@@ -1,0 +1,29 @@
+img.nav-logo {
+  height: 2rem !important;
+  width: auto !important;
+}
+
+#navigation-items > ul.sidebar-group > li > a {
+  border-left-width: 0 !important;
+  margin-left: 0 !important;
+  width: 100% !important;
+}
+
+html {
+  scroll-behavior: smooth !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto !important;
+  }
+}
+
+/* O tema simula negrito no item ativo com text-shadow; mantém só o destaque de cor */
+#navigation-items li[data-active] > a,
+#navigation-items li[data-active] > a *,
+#navigation-items a[aria-current="page"],
+#navigation-items a[aria-current="page"] * {
+  font-weight: 400 !important;
+  text-shadow: none !important;
+}

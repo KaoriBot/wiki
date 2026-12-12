@@ -1,0 +1,71 @@
+---
+title: Giveaway
+description: See how to use Kaori's giveaway system, from creating, canceling, and re-rolling giveaways!
+icon: "gift"
+---
+
+## How to create a giveaway?
+Creating a giveaway is very simple! Just use the command `k!giveaway create`, but this command requires some requirements such as the **giveaway duration**, the **number of winners**, and the **giveaway name** — these are the only required arguments.
+
+Besides the required arguments, there are the *optional* ones, which serve to **customize the message** and **define requirements** for the giveaway.
+
+### Arguments
+Now, let's understand how each argument of `k!giveaway create` works; below is the list of arguments. Remember that to create a giveaway, use: `k!giveaway create [#channel] <duration> <winners> <prize> [options]`
+
+| Argument | What is it for? |
+| - | - |
+| `[#channel]` | Defines where the giveaway will be created; if not specified, it is created in the channel where the command was executed. |
+| `<duration>` | Defines the giveaway's duration, and must be informed like this: **1m**, **1d**, **1d12h**, **1w**. |
+| `<winners>` | Defines the number of winners for that giveaway; must be an **integer**, such as: **1**, **2**, **3**... |
+| `<prize>` | Defines the name of the giveaway, for example: *Plutonium Giveaway*. |
+
+**Example:** `k!giveaway create #giveaway 1d 2 Plutonium Giveaway`.
+Since I specified #giveaway, the giveaway will be created there.
+
+### Options
+The options within the giveaway arguments serve to **customize** or **add requirements** to the giveaway.
+
+**Message customization:**
+| Option | What is it for? |
+| - | - |
+| `--title` | Defines the title of the giveaway embed (if informed, `<prize>` is no longer used as the title). |
+| `--description` | Defines the description of the giveaway embed. |
+| `--color` | Defines the color of the giveaway embed; must be informed in hexadecimal (#ffffff). |
+| `--image` | Defines an image in the giveaway embed; it must be a URL. |
+| `--thumbnail` | Defines a thumbnail in the giveaway embed; it must be a URL. |
+| `--emoji` | Defines the emoji that must be clicked to join the giveaway. |
+| `--host` | Defines who hosted the giveaway. |
+
+**Giveaway requirements:**
+All requirements defined in the giveaway are checked before anyone joins, and when the giveaway ends, it picks a user and checks whether they meet the requirements; if not, it draws another until it finds one.
+
+| Option | What is it for? | 
+| - | - | 
+| `--required-roles` | Defines the roles needed to enter the giveaway, for example: `--required-roles @role1 @role2`. |
+| `--required-server` | Defines the required server the user has to be in before joining. (the bot needs to be in that server.) |
+| `--member-joined` | Defines how long the user has to have been in the server to join, for example: `--member-joined 3d`. |
+| `--account-age` | Defines how old the user's account has to be to join, for example: `--account-age 1mo`. |
+
+## How to re-roll a giveaway?
+To re-roll a giveaway, just use the command `k!giveaway reroll <gid|messageUrl>`. See below how to use it:
+### Arguments
+| Argument | What is it for? |
+| - | - |
+| `<gid\|messageUrl>` | It is the giveaway's identification; it can be: the **message/giveaway ID** or the **message URL**. |
+
+**For example:** 
+- Using the giveaway ID: `k!giveaway reroll 6b1d9f164e02d848b28b0731`
+- Using the message ID: `k!giveaway reroll 1111111111111111111`
+- Using the message URL: `k!giveaway reroll https://fluxer.com/channels/123.../321.../312...`
+
+## How to cancel a giveaway?
+To cancel a giveaway, just use the command `k!giveaway cancel <gid|messageUrl>`. See below how to use it:
+### Arguments
+| Argument | What is it for? |
+| - | - |
+| `<gid\|messageUrl>` | It is the giveaway's identification; it can be: the **message/giveaway ID** or the **message URL**. |
+
+**For example:** 
+- Using the giveaway ID: `k!giveaway cancel 6b1d9f164e02d848b28b0731`
+- Using the message ID: `k!giveaway cancel 1111111111111111111`
+- Using the message URL: `k!giveaway cancel https://fluxer.com/channels/123.../321.../312...`

@@ -1,0 +1,85 @@
+---
+title: Política de Privacidade
+description: Saiba quais dados a Kaori coleta, como são utilizados, armazenados e protegidos.
+icon: shield-halved
+---
+
+**Última atualização em:** 12/12/2026
+
+## 1. Introdução
+
+Esta Política descreve como a Kaori coleta, utiliza, armazena, compartilha e protege informações de seus usuários, em servidores e em mensagens diretas. A Kaori é um bot independente para o Fluxer, desenvolvido e operado por felipw (ID `1473779272770502722`), responsável pelas decisões de tratamento de dados realizadas por ela.
+
+O Fluxer possui práticas próprias, descritas em sua [Política de Privacidade](https://fluxer.com/privacy). O uso está condicionado ao cumprimento da [idade mínima do Fluxer](https://fluxer.com/pt-BR/help/minimum-age) e da legislação aplicável, com autorização do responsável legal quando exigido. A idade fictícia da personagem Kaori não define idade mínima nem público-alvo.
+
+## 2. Dados coletados e finalidade
+
+**Usuários e servidores.** Dependendo da funcionalidade utilizada, a Kaori processa: ID, nome de usuário e nome de exibição; IDs do servidor, do canal e da mensagem; conteúdo e argumentos dos comandos executados, com data e horário; e informações públicas disponibilizadas pelo Fluxer. De servidores, pode armazenar o ID, o prefixo personalizado, as configurações de idioma e os IDs de canais, mensagens e cargos necessários às funcionalidades.
+
+**Registros operacionais.** Para manutenção, segurança e diagnóstico, a Kaori pode registrar comandos executados, usuário e servidor envolvidos, se ocorreram em servidor ou mensagem direta, tempo de execução e erros ou motivos de falhas. Erros inesperados podem ser encaminhados a um canal interno de manutenção, acessível à equipe responsável.
+
+**Dados não solicitados.** A Kaori não solicita senhas, credenciais, tokens, informações bancárias ou de pagamento, nem dados de cartões. Ela não tem sistema próprio de contas (usa a identidade do Fluxer), não utiliza SDKs de rastreamento publicitário, não vende dados pessoais e não compartilha informações para fins de publicidade.
+
+Essas informações servem para executar comandos e funcionalidades solicitadas; personalizar a experiência e armazenar configurações; gerar respostas de inteligência artificial mantendo contexto e continuidade das conversas; corrigir problemas técnicos; prevenir abusos e manter a segurança e a estabilidade do serviço; e cumprir obrigações legais aplicáveis.
+
+## 3. Inteligência artificial
+
+A Kaori disponibiliza inteligência artificial por comandos, menções e respostas em servidores e mensagens diretas. Ao interagir com ela, são processados o conteúdo das mensagens (incluindo a referenciada, quando houver), imagens anexadas, nome de usuário, servidor e canal, histórico, resumos e memórias, configurações e informações públicas de contexto e consultas à ferramenta de busca na internet. Essas informações podem ser encaminhadas ao provedor externo de inteligência artificial para gerar respostas.
+
+**Histórico e memória.** A memória mantém a continuidade das conversas e é separada por usuário e servidor ou por usuário em mensagens diretas. O sistema pode armazenar perguntas e respostas (até 4.000 caracteres por mensagem), resumos consolidados (até 6.000 caracteres) e até 50 memórias explícitas. A cada 10 interações, ou quando o histórico ultrapassa 20 mensagens, conversas antigas são resumidas, mantendo as 10 mais recentes — resumir não é excluir, pois parte do conteúdo pode permanecer nos resumos e memórias.
+
+**Imagens e busca.** A IA pode processar até três imagens por mensagem (JPEG, PNG, WebP ou GIF), com limites de 4 MB por imagem e 6 MB no total. As imagens vêm de URLs públicas HTTPS, são processadas temporariamente em memória e encaminhadas ao provedor de IA; a Kaori não as armazena permanentemente, mas o provedor pode reter ou armazenar de forma independente. Consultas derivadas das suas mensagens também podem ser enviadas ao serviço de busca na internet.
+
+**Cuidados e exclusão.** Não envie à IA senhas, tokens ou credenciais, documentos pessoais, informações financeiras, bancárias ou médicas, endereços residenciais, dados pessoais sensíveis ou confidenciais, nem informações privadas de terceiros sem autorização. Não há comando para consultar ou excluir memórias: solicite ao desenvolvedor por mensagem direta ou pelo servidor de suporte. A exclusão é manual e abrange registros de memória, buffers e caches sob controle da Kaori, conforme o escopo pedido, mas não remove mensagens do Fluxer nem registros de terceiros.
+
+## 4. Compartilhamento com terceiros
+
+Alguns comandos consultam informações públicas do Fluxer (avatares, banners, biografias, insígnias, contas conectadas, usuários, servidores, cargos, membros, emojis e convites) sob demanda, sem armazenamento permanente pela Kaori além dos registros operacionais. A disponibilidade depende da plataforma e das configurações de acesso.
+
+Determinadas funcionalidades utilizam serviços externos:
+
+- [Fluxer](https://fluxer.com/privacy): comunicação com a plataforma e processamento de mensagens, reações, membros, cargos, convites e mídias.
+- [MNNAI](https://api.mnnai.ru/v1): processamento de mensagens, imagens, contexto, histórico, memórias e consultas de busca para gerar respostas de IA.
+- [Discloud](https://discloud.com/): hospedagem da aplicação e registros de execução.
+- [nekos.best](https://nekos.best/): GIFs de comandos de interação; apenas o nome da ação é enviado.
+- MongoDB e Valkey/Redis: armazenamento persistente, cache e processamento operacional.
+
+Esses serviços têm políticas e práticas próprias. A identidade jurídica, os prazos de retenção e o eventual uso de informações para treinamento pelo provedor de IA ainda precisam ser confirmados. A Kaori não vende nem compartilha dados para fins publicitários, mas pode divulgar informações quando necessário para cumprir uma obrigação legal válida.
+
+## 5. Armazenamento e retenção
+
+**Persistente.** A Kaori usa MongoDB para armazenamento persistente (configurações de servidores e de idioma, histórico e memórias da IA e vínculos permanentes de reações) e Valkey/Redis para armazenamento temporário, cache e controle operacional.
+
+**Retenção.** Configurações de servidores e de usuários e o histórico e memórias da IA não têm expiração automática (as memórias seguem a rotação por quantidade e podem ser excluídas manualmente). Os caches duram: memória, 24 horas; prefixo, idioma e vínculos de reação, 1 hora; sessões temporárias de ajuda, 10 minutos; e o buffer de conversas é transferido por lote ou após cerca de 10 minutos de inatividade. Registros de hospedagem e backups têm prazo ainda não confirmado.
+
+Sem expiração automática, os dados devem ser eliminados quando sua finalidade terminar, ressalvadas as hipóteses legais de conservação. Remover a Kaori de um servidor não exclui automaticamente os dados armazenados — solicite a exclusão pelos canais oficiais de contato.
+
+## 6. Segurança
+
+A Kaori utiliza medidas técnicas para reduzir riscos de acesso indevido, vazamento e uso inadequado, como: credenciais e segredos em variáveis de ambiente; ferramentas restritas para a IA; filtragem de respostas e neutralização de menções em massa; limites de processamento, execução e frequência de uso; bloqueio de downloads de imagens de endereços privados; e ocultação de detalhes de erros internos. Nenhum sistema é completamente seguro; incidentes serão tratados e comunicados conforme as obrigações legais aplicáveis.
+
+## 7. Bases legais e transferências internacionais
+
+Quando aplicável, o tratamento observa a [LGPD](https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2018/lei/l13709.htm) e demais legislações pertinentes, com base na execução do serviço solicitado, no cumprimento de obrigações legais ou regulatórias, no interesse legítimo avaliado para manutenção, segurança e prevenção de abusos e, quando necessário, no consentimento do titular. Usar a Kaori não é consentimento genérico para qualquer tratamento.
+
+A infraestrutura e os provedores externos podem processar ou armazenar informações em outros países. As localizações efetivas e os mecanismos jurídicos dessas transferências ainda precisam ser confirmados; quando exigido, devem observar as garantias legais aplicáveis, incluindo o artigo 33 da LGPD.
+
+## 8. Direitos dos titulares
+
+Conforme a legislação aplicável, você poderá solicitar confirmação de tratamento; acesso; correção de dados incompletos, inexatos ou desatualizados; anonimização, bloqueio ou eliminação de dados inadequados, excessivos ou tratados irregularmente; exclusão, observadas hipóteses legais de conservação; informações sobre compartilhamento; portabilidade, quando aplicável; revisão de decisões exclusivamente automatizadas, nos casos previstos em lei; e revogação do consentimento, quando o tratamento depender dessa base.
+
+Você também pode reclamar à [Autoridade Nacional de Proteção de Dados (ANPD)](https://www.gov.br/anpd/pt-br) ou, sendo criança ou adolescente, pedir por meio dos pais ou responsáveis, que também podem solicitar informações e exclusão de dados. O tratamento de dados de crianças e adolescentes observa seu melhor interesse e os requisitos legais específicos.
+
+Para exercer esses direitos, contate o desenvolvedor informando seu ID no Fluxer e descrevendo a solicitação; pode ser necessária uma verificação proporcional de titularidade. As solicitações serão avaliadas nos prazos legais, com informação sobre eventuais limitações. Não publique informações pessoais em canais públicos de suporte.
+
+## 9. Alterações desta Política
+
+Esta Política poderá ser atualizada para refletir mudanças nas funcionalidades, nas práticas de tratamento de dados, nos serviços de terceiros, em requisitos legais ou regulatórios e nas medidas de segurança. Alterações relevantes serão comunicadas pelos canais oficiais, quando exigido, com indicação da nova vigência.
+
+## 10. Contato
+
+Para dúvidas, informações, exercício de direitos ou exclusão de dados pessoais, contate o desenvolvedor — de preferência por conversa privada em temas de privacidade:
+
+- [Mensagem direta ao desenvolvedor no Fluxer](https://fluxer.com/users/1473779272770502722).
+- [Servidor de Suporte](https://kaoribot.xyz/support).
+- [Me adicione!](https://kaoribot.xyz/invite).

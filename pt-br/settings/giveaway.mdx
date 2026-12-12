@@ -1,0 +1,71 @@
+---
+title: Sorteio
+description: Veja como utilizar o sistema de sorteios da Kaori, desde criar, cancelar e sortear novamente os sorteios!
+icon: "gift"
+---
+
+## Como criar um sorteio?
+Para criar um sorteio é bem simples! Basta utilizar o comando `k!giveaway create`, porém esse comando precisa de alguns requisitos como **duração do sorteio**, a **quantidade de ganhadores** e o **nome do sorteio**, esses são os únicos argumentos obrigatórios.
+
+Além dos argumentos obrigatórios, temos os que são *opcionais* e que servem para **personalizar a mensagem** e **definir requisitos** do sorteio.
+
+### Argumentos
+Agora, iremos entender como funciona cada argumento do `k!giveaway create`, abaixo terá a lista dos argumentos. Lembrando que para criar um sorteio, usa: `k!giveaway create [#channel] <duration> <winners> <prize> [options]`
+
+| Argumento | Pra que serve? |
+| - | - |
+| `[#channel]` | Define onde o sorteio será criado, caso não informado, cria no canal onde o comando foi executado. |
+| `<duration>` | Define o tempo de duração do sorteio, e deve ser informado assim: **1m**, **1d**, **1d12h**, **1w**. |
+| `<winners>` | Define a quantidade de ganhadores daquele sorteio, deve ser um **número inteiro**, como: **1**, **2**, **3**... |
+| `<prize>` | Define o nome do sorteio, por exemplo: *Sorteio de Plutonium*. |
+
+**Exemplo:** `k!giveaway create #sorteio 1d 2 Sorteio de Plutonium`.
+Como eu informei o #sorteio, o sorteio será criado lá.
+
+### Opções
+As opções dentro dos argumentos do sorteio, servem para **personalizar** ou **adicionar requisitos** no sorteio.
+
+**Personalização da mensagem:**
+| Opção | Pra que serve? |
+| - | - |
+| `--title` | Define o título da embed do sorteio (se informar, o `<prize>` é anulado como título). |
+| `--description` | Define a descrição da embed do sorteio. |
+| `--color` | Define a cor da embed do sorteio, deve ser informada em hexadecimal (#ffffff). |
+| `--image` | Define uma imagem na embed do sorteio, é obrigatório que seja uma URL. |
+| `--thumbnail` | Define uma miniatura na embed do sorteio, é obrigatório que seja uma URL. |
+| `--emoji` | Define o emoji que deve ser clicado para participar do sorteio. |
+| `--host` | Define quem promoveu o sorteio. |
+
+**Requisitos do sorteio:**
+Todos os requisitos definidos no sorteio, são verificados antes de qualquer pessoa participar, e quando o sorteio acaba, ele escolhe o usuário e verifica se tem os requisitos, se não tiver sorteia outro até encontrar.
+
+| Opção | Pra que serve? |
+| - | - | 
+| `--required-roles` | Define os cargos necessários para entrar no sorteio, por exemplo: `--required-roles @role1 @role2`. |
+| `--required-server` | Define o servidor obrigatório que o usuário tem que estar antes de participar. (o bot precisa estar dentro desse servidor.) |
+| `--member-joined` | Define há quanto tempo o usuário tem que estar no servidor para poder participar, por exemplo: `--member-joined 3d`. |
+| `--account-age` | Define há quanto tempo a conta do usuário tem que ter para poder participar, por exemplo: `--account-age 1mo`. |
+
+## Como sortear novamente?
+Para sortear um sorteio novamente, basta utilizar o comando `k!giveaway reroll <gid|messageUrl>`. Veja abaixo como utilizar:
+### Argumentos
+| Argumento | Pra que serve? |
+| - | - |
+| `<gid\|messageUrl>` | É a identificação do sorteio, pode ser: o **ID da mensagem/sorteio** ou a **URL da mensagem**. |
+
+**Por exemplo:** 
+- Usando o ID do sorteio: `k!giveaway reroll 6b1d9f164e02d848b28b0731`
+- Usando o ID da mensagem: `k!giveaway reroll 1111111111111111111`
+- Usando a URL da mensagem: `k!giveaway reroll https://fluxer.com/channels/123.../321.../312...`
+
+## Como cancelar um sorteio?
+Para cancelar um sorteio, basta utilizar o comando `k!giveaway cancel <gid|messageUrl>`. Veja abaixo como utilizar:
+### Argumentos
+| Argumento | Pra que serve? |
+| - | - |
+| `<gid\|messageUrl>` | É a identificação do sorteio, pode ser: o **ID da mensagem/sorteio** ou a **URL da mensagem**. |
+
+**Por exemplo:** 
+- Usando o ID do sorteio: `k!giveaway cancel 6b1d9f164e02d848b28b0731`
+- Usando o ID da mensagem: `k!giveaway cancel 1111111111111111111`
+- Usando a URL da mensagem: `k!giveaway cancel https://fluxer.com/channels/123.../321.../312...`

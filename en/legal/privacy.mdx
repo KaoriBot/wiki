@@ -1,0 +1,85 @@
+---
+title: Privacy Policy
+description: Learn what data Kaori collects, how it is used, stored, and protected.
+icon: shield-halved
+---
+
+**Last updated on:** 12/12/2026
+
+## 1. Introduction
+
+This Policy describes how Kaori collects, uses, stores, shares, and protects information related to its users, in servers and direct messages. Kaori is an independent bot for Fluxer, developed and operated by felipw (ID `1473779272770502722`), who is responsible for the data processing decisions made by Kaori.
+
+Fluxer has its own practices, described in its [Privacy Policy](https://fluxer.com/privacy). Use is conditioned on meeting the [Fluxer minimum age](https://fluxer.com/pt-BR/help/minimum-age) and applicable legislation, with legal guardian authorization when required. The fictional age of the character Kaori does not set a minimum age or target audience.
+
+## 2. Data collected and purpose
+
+**Users and servers.** Depending on the feature used, Kaori processes: ID, username, and display name; server, channel, and message IDs; content and arguments of executed commands, with date and time; and public information made available by Fluxer. From servers, it may store the ID, custom prefix, language settings, and channel, message, and role IDs necessary for its features.
+
+**Operational records.** For maintenance, security, and diagnostics, Kaori may record executed commands, the user and server involved, whether they occurred in a server or direct message, execution time, and errors or failure reasons. Unexpected errors may be forwarded to an internal maintenance channel, accessible to the team responsible for operations.
+
+**Data not requested.** Kaori does not request passwords, credentials, authentication tokens, banking or payment information, or card data. It has no account system of its own (it uses the identity provided by Fluxer), does not use advertising tracking SDKs, does not sell personal data, and does not share information for advertising purposes.
+
+This information is used to execute requested commands and features; personalize the experience and store settings; generate artificial intelligence responses while maintaining conversation context and continuity; fix technical problems; prevent abuse and maintain service security and stability; and comply with applicable legal obligations.
+
+## 3. Artificial intelligence
+
+Kaori provides artificial intelligence features through commands, mentions, and replies to your messages, in both servers and direct messages. When interacting with it, the following may be processed: the content of messages sent to the chatbot (including the referenced message, when applicable), attached images, username, server and channel names, history, summaries and stored memories, settings and public contextual information, and queries made through the internet search tool. This information may be forwarded to the external artificial intelligence provider to generate responses.
+
+**History and memory.** Memory maintains conversation continuity and is separated by user and server or by user in direct messages. The system may store questions and answers from previous conversations (limited to 4,000 characters per message), consolidated conversation summaries (limited to 6,000 characters), and up to 50 explicit memory records. Every 10 interactions, or when the history exceeds 20 messages, old conversations are summarized, keeping the 10 most recent messages — summarizing is not deleting, as part of the content may remain in summaries and memories.
+
+**Images and search.** The AI may process up to three images per message (JPEG, PNG, WebP, or GIF), with limits of 4 MB per image and 6 MB in total. Images are obtained through public HTTPS URLs, processed temporarily in memory, and forwarded to the AI provider; Kaori does not store them permanently, but the provider may retain or store them independently. Queries derived from your messages may also be sent to the internet search service.
+
+**Care and deletion.** Do not send the AI passwords, tokens, or credentials, personal documents, financial, banking, or medical information, home addresses, sensitive or confidential personal data, or third parties' private information without authorization. There is no command to view or delete stored memories: request deletion from the developer by direct message or through the support server. Deletion is manual and covers memory records, buffers, and caches under Kaori's control, according to the requested scope, but it does not remove messages from Fluxer or records held by third parties.
+
+## 4. Sharing with third parties
+
+Some commands query public Fluxer information (avatars, banners, bios, badges, connected accounts, users, servers, roles, members, emojis, and invites) on demand, with no permanent storage by Kaori beyond operational records. Availability depends on the platform and its access settings.
+
+Certain features use external services:
+
+- [Fluxer](https://fluxer.com/privacy): communication with the platform and processing of messages, reactions, members, roles, invites, and media.
+- [MNNAI](https://api.mnnai.ru/v1): processing of messages, images, context, history, memories, and search queries to generate AI responses.
+- [Discloud](https://discloud.com/): application hosting and execution records.
+- [nekos.best](https://nekos.best/): GIFs for interaction commands; only the action name is sent.
+- MongoDB and Valkey/Redis: persistent storage, cache, and operational processing.
+
+These services may have their own privacy policies and data processing practices. The legal identity, retention periods, and possible use of information for training by the AI provider still need to be confirmed by the developer. Kaori does not sell or share data for advertising purposes, but information may be disclosed when necessary to comply with a valid legal obligation.
+
+## 5. Storage and retention
+
+**Persistent.** Kaori uses MongoDB for persistent storage (server and language settings, AI history and memories, and permanent reaction links) and Valkey/Redis for temporary storage, cache, and operational control.
+
+**Retention.** Server and user settings and AI history and memories have no automatic expiration (memories follow rotation by quantity and can be manually deleted). Caches last: memory, 24 hours; prefix, language, and reaction links, 1 hour; temporary help sessions, 10 minutes; and the conversation buffer is transferred in batches or after about 10 minutes of inactivity. Hosting records and backups have a period still to be confirmed.
+
+With no automatic expiration, data must be deleted when its purpose ends, subject to legal retention exceptions. Removing Kaori from a server does not automatically delete stored data — request deletion through the official contact channels.
+
+## 6. Security
+
+Kaori uses technical measures to reduce risks of unauthorized access, leakage, and misuse of information, such as: credentials and secrets in environment variables; restricted tools for the AI; AI response filtering and mass mention neutralization; processing, execution, and usage frequency limits; blocking image downloads from private addresses; and hiding internal error details. No system is completely secure; security incidents will be handled and communicated in accordance with applicable legal obligations.
+
+## 7. Legal bases and international transfers
+
+When applicable, processing observes the [LGPD](https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2018/lei/l13709.htm) and other pertinent legislation, based on execution of the requested service, compliance with legal or regulatory obligations, legitimate interest assessed for maintenance, security, and abuse prevention, and, when necessary, the data subject's consent. Using Kaori is not generic consent for any data processing.
+
+Kaori's infrastructure and external providers may process or store information in other countries. The actual processing locations and legal mechanisms for international transfers still need to be confirmed; when required, they must observe applicable legal guarantees, including Article 33 of the LGPD.
+
+## 8. Data subject rights
+
+Under applicable legislation, you may request confirmation of processing; access; correction of incomplete, inaccurate, or outdated data; anonymization, blocking, or deletion of inadequate, excessive, or irregularly processed data; deletion, subject to legal retention exceptions; information about sharing; portability, when applicable; review of exclusively automated decisions, in cases provided by law; and revocation of consent, when processing depends on that basis.
+
+You may also complain to the [National Data Protection Authority (ANPD)](https://www.gov.br/anpd/pt-br) or, if you are a child or adolescent, request through your parents or guardians, who may also request information and data deletion. Processing of children and adolescents' personal data observes their best interests and specific legal requirements.
+
+To exercise these rights, contact the developer with your Fluxer user ID and a description of the request; proportional identity verification may be required. Requests will be assessed within legal deadlines, with information about any limitations. Do not publish personal information in public support channels.
+
+## 9. Changes to this Policy
+
+This Policy may be updated to reflect changes in Kaori's features, data processing practices, third-party services used, new legal or regulatory requirements, and security measures. Relevant changes will be communicated through official channels, when required, with the new effective date.
+
+## 10. Contact
+
+For questions, information, exercising your rights, or requesting deletion of personal data, contact the developer — preferably by private conversation for privacy matters:
+
+- [Direct message to the developer on Fluxer](https://fluxer.com/users/1473779272770502722).
+- [Support Server](https://kaoribot.xyz/support).
+- [Add me!](https://kaoribot.xyz/invite).

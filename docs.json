@@ -1,0 +1,69 @@
+{
+  "$schema": "https://mintlify.com/docs.json",
+  "theme": "maple",
+  "name": "Kaori",
+  "logo": {
+    "light": "/logo/kaori-logo.png",
+    "dark": "/logo/kaori-logo.png"
+  },
+  "favicon": "/logo/kaori-logo.png",
+  "fonts": {
+    "family": "Sora"
+  },
+  "colors": {
+    "primary": "#5DADE2",
+    "light": "#85C1E9",
+    "dark": "#2E86C1"
+  },
+  "appearance": {
+    "default": "dark"
+  },
+  "navigation": {
+    "languages": [
+      {
+        "language": "pt-BR",
+        "navbar": {
+          "links": [
+            { "label": "Servidor de Suporte", "href": "https://kaoribot.xyz/support" },
+            { "label": "Me adicione!", "href": "https://kaoribot.xyz/invite" }
+          ]
+        },
+        "pages": [
+          "pt-br/welcome",
+          {
+            "group": "Sistemas",
+            "icon": "gear",
+            "pages": ["pt-br/settings/giveaway"]
+          },
+          {
+            "group": "Legal",
+            "icon": "book",
+            "pages": ["pt-br/legal/terms", "pt-br/legal/privacy"]
+          }
+        ]
+      },
+      {
+        "language": "en",
+        "navbar": {
+          "links": [
+            { "label": "Support Server", "href": "https://kaoribot.xyz/support" },
+            { "label": "Add me!", "href": "https://kaoribot.xyz/invite" }
+          ]
+        },
+        "pages": [
+          "en/welcome",
+          {
+            "group": "Systems",
+            "icon": "gear",
+            "pages": ["en/settings/giveaway"]
+          },
+          {
+            "group": "Legal",
+            "icon": "book",
+            "pages": ["en/legal/terms", "en/legal/privacy"]
+          }
+        ]
+      }
+    ]
+  }
+}
