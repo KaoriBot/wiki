@@ -3,10 +3,10 @@
   "theme": "maple",
   "name": "Kaori",
   "logo": {
-    "light": "/logo/kaori-logo.png",
-    "dark": "/logo/kaori-logo.png"
+    "light": "/assets/kaori-logo.png",
+    "dark": "/assets/kaori-logo.png"
   },
-  "favicon": "/logo/kaori-logo.png",
+  "favicon": "/assets/favicon.ico",
   "fonts": {
     "family": "Sora"
   },
@@ -20,7 +20,7 @@
   },
   "thumbnails": {
     "appearance": "light",
-    "background": "/logo/og-background-light.png"
+    "background": "/assets/og-background-light.png"
   },
   "seo": {
     "metatags": {
