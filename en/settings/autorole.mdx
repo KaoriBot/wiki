@@ -24,6 +24,8 @@ In the server's role hierarchy, place the role you want to assign **below** both
 | `k!autorole user <@role>` | Sets the role for new users. |
 | `k!autorole app <@role>` | Sets the role for new apps. |
 
+You can use the singular or plural form. `user` and `users` set the same role for users. `app` and `apps` set the same role for apps.
+
 You can use a **role mention** or just the **role ID**. Choose a role from this server other than `@everyone`.
 
 ### Set the user role
@@ -34,6 +36,8 @@ To give new users the **Member** role, mention that role in the command:
 k!autorole user @Member
 ```
 
+The plural form, `k!autorole users @Member`, has the same effect.
+
 ### Set the app role
 
 To give new bots a different role, use `app`. Replace the number in this example with the ID of your bot role:
@@ -41,6 +45,8 @@ To give new bots a different role, use `app`. Replace the number in this example
 ```text
 k!autorole app 123456789012345678
 ```
+
+The plural form, `k!autorole apps 123456789012345678`, has the same effect.
 
 ### Check or change a role
 

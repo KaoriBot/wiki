@@ -24,6 +24,8 @@ Na hierarquia do servidor, coloque o cargo que você quer atribuir **abaixo** do
 | `k!autorole user <@cargo>` | Define o cargo dos novos usuários. |
 | `k!autorole app <@cargo>` | Define o cargo dos novos aplicativos. |
 
+Você pode usar o singular ou o plural. `user` e `users` configuram o mesmo cargo para usuários. `app` e `apps` configuram o mesmo cargo para aplicativos.
+
 Você pode usar a **menção do cargo** ou apenas o **ID**. Escolha um cargo deste servidor que não seja `@everyone`.
 
 ### Configurar o cargo dos usuários
@@ -34,6 +36,8 @@ Para que novos usuários recebam o cargo **Membro**, mencione esse cargo no coma
 k!autorole user @Membro
 ```
 
+No plural, `k!autorole users @Membro` tem o mesmo efeito.
+
 ### Configurar o cargo dos aplicativos
 
 Para que novos bots recebam um cargo diferente, use `app`. Neste exemplo, substitua o número pelo ID do cargo dos bots:
@@ -41,6 +45,8 @@ Para que novos bots recebam um cargo diferente, use `app`. Neste exemplo, substi
 ```text
 k!autorole app 123456789012345678
 ```
+
+No plural, `k!autorole apps 123456789012345678` tem o mesmo efeito.
 
 ### Conferir ou trocar um cargo
 
