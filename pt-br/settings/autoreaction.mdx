@@ -1,0 +1,95 @@
+---
+title: Reações Automáticas
+description: Como escolher os emojis que a Kaori adiciona às novas mensagens de cada canal e filtrar mensagens por tipo ou origem.
+icon: "face-grin-stars"
+---
+
+## Como funciona?
+
+A Kaori pode reagir automaticamente às novas mensagens de um canal. Por exemplo, para reagir com 🌸 às fotos enviadas em **#fotos**, mas ignorar bots e respostas, use:
+
+```text
+k!ar add #fotos 🌸 image bots,replies
+```
+
+Mencione o canal no lugar de `#fotos` ou informe o ID dele. Depois, envie uma nova imagem nesse canal para testar. A Kaori não reage às próprias mensagens nem às mensagens anteriores à configuração.
+
+## Permissões necessárias
+
+Você precisa de **Gerenciar servidor** para usar `k!autoreaction` e de acesso ao canal que quer configurar.
+
+No canal escolhido, a Kaori precisa de **Ver canal**, **Ler histórico de mensagens** e **Adicionar reações**. Para usar um emoji de outro servidor, ela também precisa de **Usar emojis externos** e de acesso ao emoji.
+
+## Ações disponíveis
+
+| Ação | Para que serve? |
+| - | - |
+| `k!autoreaction` | Mostra as instruções, os filtros e um exemplo. |
+| `k!autoreaction add <#canal> <emoji> <tipo> [ignorar]` | Cria uma regra para as novas mensagens do canal. |
+| `k!autoreaction list [#canal]` | Lista as regras do servidor ou de um canal específico. |
+| `k!autoreaction remove <#canal> <emoji>` | Remove todas as regras desse emoji no canal. |
+| `k!autoreaction clear <#canal>` | Remove todas as regras do canal. |
+
+Você pode substituir `autoreaction` por `ar` ou `autoreact`. A Kaori também aceita `adicionar`, `listar`, `remover` (ou `rem`) e `limpar`.
+
+## Adicionar uma reação
+
+Escolha um canal, um emoji e um tipo de mensagem. A Kaori aceita emojis comuns, personalizados e animados. Para usar mais de um emoji, crie uma regra para cada um.
+
+### Tipos de mensagem
+
+| Tipo | Quando a Kaori reage? |
+| - | - |
+| `all` | Em todas as novas mensagens do canal. |
+| `text` | Quando há texto, inclusive uma legenda ou um link. |
+| `image` | Quando há uma imagem anexada. |
+| `video` | Quando há um vídeo anexado. |
+| `media` | Quando há uma imagem ou um vídeo anexado. |
+| `link` | Quando o texto contém um link que começa com `http://` ou `https://`. |
+
+Uma mensagem pode corresponder a vários tipos. Com as regras abaixo, uma foto com legenda recebe 📷 e ⭐. Uma foto sem legenda recebe apenas 📷.
+
+```text
+k!ar add #fotos 📷 image
+k!ar add #fotos ⭐ text
+```
+
+Se duas regras indicarem o mesmo emoji para a mesma mensagem, a Kaori reage com ele apenas uma vez.
+
+### Ignorar mensagens
+
+Depois do tipo, você pode escolher o que ignorar. Separe as opções por vírgulas ou espaços. Se não informar nenhuma, a Kaori aplica apenas o filtro de tipo.
+
+| Opção | O que a Kaori ignora? |
+| - | - |
+| `bots` | Mensagens de outros bots. |
+| `replies` | Respostas a outras mensagens. |
+| `webhooks` | Mensagens enviadas por webhooks. |
+
+Por exemplo, para adicionar 👍 e 👎 às sugestões, sem reagir às respostas nem às mensagens de bots e webhooks:
+
+```text
+k!ar add #sugestoes 👍 all bots,replies,webhooks
+k!ar add #sugestoes 👎 all bots,replies,webhooks
+```
+
+## Conferir e alterar as regras
+
+Use `k!ar list` para ver todas as regras ou `k!ar list #fotos` para filtrar por canal. A lista mostra **5 regras por página**. Só quem executou o comando pode usar as setas para navegar.
+
+Cada servidor pode ter até **25 regras**. A combinação de canal, emoji e tipo precisa ser única. Para mudar os filtros de uma regra, remova o emoji e configure-o novamente:
+
+```text
+k!ar remove #fotos 🌸
+k!ar add #fotos 🌸 media bots
+```
+
+**O comando `remove` vale para todos os tipos daquele emoji no canal.** Se você usa 🌸 para `image` e `link`, por exemplo, ele remove as duas regras.
+
+Para interromper todas as reações automáticas de um canal, use `k!ar clear #fotos`. Isso não apaga as reações das mensagens antigas. Se você excluir o canal, a Kaori remove as regras dele automaticamente.
+
+## Por que a Kaori não reagiu?
+
+- Confira o canal, o tipo e as exceções em `k!ar list`.
+- Se você enviou o **link** de uma foto ou de um vídeo, use `link`. Os tipos `image`, `video` e `media` verificam os **anexos**, não a prévia do link.
+- Verifique as permissões da Kaori no canal e se o emoji personalizado ainda está disponível. Depois, envie uma nova mensagem para testar.
