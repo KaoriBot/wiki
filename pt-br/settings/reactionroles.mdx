@@ -1,0 +1,94 @@
+---
+title: Cargos por Reação
+description: Como vincular emojis a cargos, organizar a hierarquia e permitir que os membros peguem e devolvam cargos por reação.
+icon: "face-smile"
+---
+
+## Como funciona?
+
+Você escolhe uma mensagem e vincula cada emoji a um cargo. Quando alguém reage com 🌸, por exemplo, a Kaori entrega o cargo **Flores**. Se a pessoa já tiver esse cargo, a Kaori o remove.
+
+A Kaori retira a reação da pessoa após cada uso. **Para devolver o cargo, basta reagir de novo com o mesmo emoji.** Os membros não precisam de **Gerenciar cargos** para participar. A Kaori ignora reações de bots.
+
+## Permissões necessárias
+
+Você precisa de **Gerenciar cargos** no servidor para usar `k!reactionroles`. A Kaori precisa dessa permissão para entregar e retirar os cargos. **Administrador** já inclui essa permissão, mas a hierarquia continua valendo.
+
+### Hierarquia de cargos
+
+Nas configurações de cargos do servidor, coloque o cargo que os membros vão receber **abaixo do cargo mais alto da Kaori e do seu cargo mais alto**. Se você for o dono do servidor, só precisa verificar a posição da Kaori.
+
+Por exemplo, para entregar o cargo **Flores**, a ordem pode ser esta, de cima para baixo:
+
+1. **Equipe** — seu cargo mais alto.
+2. **Kaori** — cargo de aplicativo da Kaori.
+3. **Flores** — cargo que os membros podem pegar com 🌸.
+
+O cargo de aplicativo conta para a hierarquia, mesmo que outro cargo conceda **Gerenciar cargos** à Kaori. Se **Flores** ficar acima de **Kaori**, ela não poderá entregar nem retirar **Flores**. Não é necessário que **Equipe** fique acima de **Kaori**.
+
+### Permissões no canal
+
+Você e a Kaori precisam conseguir **ver o canal** e **ler o histórico de mensagens** onde está a mensagem escolhida. Confira também estas permissões da Kaori nesse canal:
+
+| Permissão | Para que serve? |
+| - | - |
+| **Adicionar reações** | Colocar o emoji na mensagem ao criar o vínculo. |
+| **Gerenciar mensagens** | Retirar a reação do membro para que ele possa usar o mesmo emoji novamente. |
+| **Usar emojis externos** | Usar um emoji de outro servidor, quando necessário. |
+
+Os membros precisam conseguir ver a mensagem e reagir a ela. No canal onde você envia o comando, a Kaori precisa conseguir enviar mensagens e embeds.
+
+## Ações disponíveis
+
+| Ação | Para que serve? |
+| - | - |
+| `k!reactionroles` | Mostra as instruções e um exemplo. |
+| `k!reactionroles add <mensagem> <emoji> <@cargo>` | Vincula um emoji a um cargo. |
+| `k!reactionroles remove <mensagem> <emoji>` | Desvincula o emoji da mensagem. |
+| `k!reactionroles list` | Lista os vínculos do servidor. |
+
+Você pode substituir `reactionroles` por `rr` ou `reactionrole`. A Kaori também aceita `adicionar`, `remover` ou `rem` e `listar` no lugar de `add`, `remove` e `list`.
+
+### Adicionar um cargo
+
+1. Crie o cargo e ajuste a hierarquia.
+2. Envie uma mensagem explicando as opções, como “Reaja com 🌸 para receber **Flores** ou 🍀 para receber **Sorte**”.
+3. Copie o link da mensagem. Se for executar o comando no mesmo canal, pode copiar apenas o ID.
+4. Use `add` uma vez para cada emoji. Substitua o ID abaixo pelo da sua mensagem e mencione os cargos do servidor.
+
+```text
+k!rr add 123456789012345678 🌸 @Flores
+k!rr add 123456789012345678 🍀 @Sorte
+```
+
+Para configurar de outro canal, use o link completo de uma mensagem **deste servidor**. Você também pode usar o ID do cargo no lugar da menção:
+
+```text
+k!rr add https://web.fluxer.app/channels/123456789012345678/234567890123456789/345678901234567890 🌸 456789012345678901
+```
+
+Use um emoji por comando. A Kaori aceita emojis comuns, personalizados e animados. Escolha um cargo que os membros possam receber, não `@everyone` nem um cargo gerenciado por uma integração.
+
+### Listar os vínculos
+
+Use `k!rr list` para conferir o emoji, o cargo, o canal e o link de cada mensagem. A lista exibe até **5 vínculos por página**. Quando houver mais páginas, use as setas para navegar. Só quem executou o comando pode mudar de página.
+
+### Remover ou trocar um vínculo
+
+Informe a mensagem e o emoji. Não precisa mencionar o cargo:
+
+```text
+k!rr remove 123456789012345678 🌸
+```
+
+A Kaori retira a própria reação 🌸 e mantém os outros vínculos da mensagem. **Quem já recebeu o cargo continua com ele.** Para trocar o cargo, use `add` de novo com o mesmo emoji e o novo cargo.
+
+Se você excluir a mensagem, a Kaori remove todos os vínculos dela.
+
+## Por que não funcionou?
+
+- **Mensagem não encontrada:** use o link completo se estiver em outro canal. Confira se você e a Kaori conseguem ler a mensagem.
+- **Emoji ou cargo já vinculado:** na mesma mensagem, cada emoji só pode entregar um cargo e cada cargo só pode ter um emoji. Confira `k!rr list` e remova o vínculo antigo antes de trocar.
+- **Mensagem usada por outro sistema:** escolha uma mensagem que a Kaori não use em um sorteio ou menu.
+- **A reação não aparece:** confira as permissões do canal e se a Kaori tem acesso ao emoji.
+- **A reação aparece, mas o cargo não muda:** confira **Gerenciar cargos** e a hierarquia atual. A Kaori verifica novamente se pode administrar o cargo a cada reação.

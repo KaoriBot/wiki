@@ -1,0 +1,94 @@
+---
+title: Reaction Roles
+description: How to link emojis to roles, set up the role hierarchy, and let members add and remove roles by reacting.
+icon: "face-smile"
+---
+
+## How it works
+
+Choose a message and link each emoji to a role. For example, when someone reacts with 🌸, Kaori gives them the **Flowers** role. If they already have that role, Kaori removes it.
+
+Kaori clears the member's reaction after each use. **To give up the role, react again with the same emoji.** Members don't need **Manage Roles** to participate. Kaori ignores reactions from bots.
+
+## Required permissions
+
+You need **Manage Roles** on the server to use `k!reactionroles`. Kaori needs it to add and remove roles. **Administrator** includes this permission, but the role hierarchy still applies.
+
+### Role hierarchy
+
+In your server's role settings, place the role members will receive **below both Kaori's highest role and your highest role**. If you own the server, you only need to check Kaori's position.
+
+For example, to offer the **Flowers** role, you could use this order from top to bottom:
+
+1. **Staff** — your highest role.
+2. **Kaori** — Kaori's app role.
+3. **Flowers** — the role members can get with 🌸.
+
+The app role counts toward the hierarchy even if another role grants Kaori **Manage Roles**. If you move **Flowers** above **Kaori**, Kaori can no longer add or remove **Flowers**. **Staff** doesn't need to be above **Kaori**.
+
+### Channel permissions
+
+Both you and Kaori need **View Channel** and **Read Message History** in the channel containing the message. Also check these permissions for Kaori in that channel:
+
+| Permission | What is it for? |
+| - | - |
+| **Add Reactions** | Add the emoji to the message when you link a role. |
+| **Manage Messages** | Clear each member's reaction so they can use the same emoji again. |
+| **Use External Emojis** | Use an emoji from another server when needed. |
+
+Members need to be able to see the message and react to it. In the channel where you run the command, Kaori needs to be able to send messages and embeds.
+
+## Available actions
+
+| Action | What is it for? |
+| - | - |
+| `k!reactionroles` | Shows instructions and an example. |
+| `k!reactionroles add <message> <emoji> <@role>` | Links an emoji to a role. |
+| `k!reactionroles remove <message> <emoji>` | Unlinks the emoji from the message. |
+| `k!reactionroles list` | Lists the server's reaction roles. |
+
+You can replace `reactionroles` with `rr` or `reactionrole`. Kaori also accepts `adicionar` for `add`, `remover` or `rem` for `remove`, and `listar` for `list`.
+
+### Add a role
+
+1. Create the role and adjust the hierarchy.
+2. Post a message explaining the options, such as “React with 🌸 for **Flowers** or 🍀 for **Luck**.”
+3. Copy the message link. If you're running the command in the same channel, you can copy just the message ID.
+4. Run `add` once per emoji. Replace the ID below with your message ID and mention your server's roles.
+
+```text
+k!rr add 123456789012345678 🌸 @Flowers
+k!rr add 123456789012345678 🍀 @Luck
+```
+
+From another channel, use the full link to a message **on this server**. You can also use a role ID instead of a mention:
+
+```text
+k!rr add https://web.fluxer.app/channels/123456789012345678/234567890123456789/345678901234567890 🌸 456789012345678901
+```
+
+Use one emoji per command. Kaori supports standard, custom, and animated emojis. Choose a role members can receive, not `@everyone` or a role managed by an integration.
+
+### List reaction roles
+
+Run `k!rr list` to see each emoji, role, channel, and message link. The list shows up to **5 entries per page**. Use the arrows to navigate when there are more pages. Only the person who ran the command can change pages.
+
+### Remove or change a reaction role
+
+Specify the message and emoji. You don't need to mention the role:
+
+```text
+k!rr remove 123456789012345678 🌸
+```
+
+Kaori removes its own 🌸 reaction and keeps the other links on the message. **Members who already received the role keep it.** To change the role, run `add` again with the same emoji and the new role.
+
+If you delete the message, Kaori removes all reaction role links for that message.
+
+## Troubleshooting
+
+- **Message not found:** use the full link if you're in another channel. Check that both you and Kaori can read the message.
+- **Emoji or role already linked:** on the same message, each emoji can grant only one role and each role can have only one emoji. Check `k!rr list` and remove the old link first.
+- **Message used by another feature:** choose a message Kaori isn't using for a giveaway or menu.
+- **The reaction doesn't appear:** check the channel permissions and make sure Kaori can use the emoji.
+- **The reaction appears but the role doesn't change:** check **Manage Roles** and the current role hierarchy. Kaori checks whether it can manage the role each time someone reacts.

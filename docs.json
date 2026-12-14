@@ -42,7 +42,7 @@
           {
             "group": "Sistemas",
             "icon": "gear",
-            "pages": ["pt-br/settings/giveaway", "pt-br/settings/welcome", "pt-br/settings/autorole"]
+            "pages": ["pt-br/settings/giveaway", "pt-br/settings/welcome", "pt-br/settings/autorole", "pt-br/settings/reactionroles"]
           },
           {
             "group": "Legal",
@@ -64,7 +64,7 @@
           {
             "group": "Systems",
             "icon": "gear",
-            "pages": ["en/settings/giveaway", "en/settings/welcome", "en/settings/autorole"]
+            "pages": ["en/settings/giveaway", "en/settings/welcome", "en/settings/autorole", "en/settings/reactionroles"]
           },
           {
             "group": "Legal",
