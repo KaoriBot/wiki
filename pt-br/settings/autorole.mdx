@@ -25,6 +25,9 @@ O cargo de aplicativo da Kaori também conta para a hierarquia. Por exemplo, se 
 | `k!autorole` | Mostra os cargos configurados para usuários e aplicativos. |
 | `k!autorole user <@cargo>` | Define o cargo dos novos usuários. |
 | `k!autorole app <@cargo>` | Define o cargo dos novos aplicativos. |
+| `k!autorole sync` | Sincroniza os cargos configurados para usuários e aplicativos. |
+| `k!autorole sync users` | Sincroniza apenas os usuários. Também aceita `user`. |
+| `k!autorole sync apps` | Sincroniza apenas os aplicativos. Também aceita `app`. |
 
 Você pode usar o singular ou o plural. `user` e `users` configuram o mesmo cargo para usuários. `app` e `apps` configuram o mesmo cargo para aplicativos.
 
@@ -54,7 +57,21 @@ No plural, `k!autorole apps 123456789012345678` tem o mesmo efeito.
 
 Use `k!autorole` e confira os campos **Usuários** e **Aplicativos**. Para trocar um cargo, repita o comando correspondente com a nova menção ou o novo ID.
 
-A alteração vale apenas para as próximas entradas. A Kaori não remove o cargo antigo nem atribui o novo a quem já está no servidor.
+A troca vale automaticamente para as próximas entradas. Para entregar o novo cargo a quem já está no servidor, use `sync`. A Kaori não remove o cargo antigo, mesmo durante a sincronização.
+
+## Sincronizar cargos de membros atuais
+
+Depois de configurar os cargos, use `k!autorole sync` para entregá-los aos membros que ainda não os têm. Se você configurou apenas um dos dois cargos, a Kaori sincroniza só esse grupo.
+
+Por exemplo, se você acabou de configurar **Membro** e quer entregar esse cargo aos usuários sem alterar os cargos dos bots, use:
+
+```text
+k!autorole sync users
+```
+
+A Kaori atualiza a mesma mensagem a cada **3 segundos**, com uma linha para cada grupo. A contagem inclui apenas quem ainda precisava receber o cargo. Se 90 de 100 usuários já tinham **Membro**, o total da sincronização será **10 usuários**.
+
+Ao terminar, a Kaori mostra quantos receberam o cargo e quantas entregas falharam. Se houver falhas, confira as permissões e a hierarquia abaixo e repita o comando. A Kaori ignora quem já recebeu o cargo.
 
 ## Por que a Kaori não consegue atribuir um cargo?
 

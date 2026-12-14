@@ -25,6 +25,9 @@ Kaori's app role counts toward the hierarchy. For example, if **Kaori** is above
 | `k!autorole` | Shows the roles configured for users and apps. |
 | `k!autorole user <@role>` | Sets the role for new users. |
 | `k!autorole app <@role>` | Sets the role for new apps. |
+| `k!autorole sync` | Syncs the configured roles for users and apps. |
+| `k!autorole sync users` | Syncs users only. Also accepts `user`. |
+| `k!autorole sync apps` | Syncs apps only. Also accepts `app`. |
 
 You can use the singular or plural form. `user` and `users` set the same role for users. `app` and `apps` set the same role for apps.
 
@@ -54,7 +57,21 @@ The plural form, `k!autorole apps 123456789012345678`, has the same effect.
 
 Run `k!autorole` and check the **Users** and **Apps** fields. To change a role, repeat the corresponding command with the new role mention or ID.
 
-The change only applies to future joins. Kaori won't remove the old role or assign the new one to existing members.
+The change applies automatically to future joins. To give the new role to existing members, use `sync`. Kaori won't remove the old role, even during a sync.
+
+## Sync roles for existing members
+
+After you configure the roles, run `k!autorole sync` to assign them to members who don't have them yet. If you've only set up one role, Kaori syncs just that group.
+
+For example, if you just configured **Member** and want to give it to existing users without changing any bot roles, run:
+
+```text
+k!autorole sync users
+```
+
+Kaori updates the same message every **3 seconds**, with a separate line for each group. The count only includes members who needed the role when the sync started. If 90 out of 100 users already had **Member**, the sync total is **10 users**.
+
+When the sync finishes, Kaori shows how many members received the role and how many assignments failed. If any failed, check the permissions and role hierarchy below, then run the command again. Kaori skips members who already received the role.
 
 ## Why can't Kaori assign a role?
 
