@@ -1,48 +1,50 @@
 (function () {
+  'use strict';
+
   if (window.__kaoriTocDestroy) {
     try { window.__kaoriTocDestroy(); } catch (e) {}
   }
 
-  var DEBUG = false;
-  var BASE_X = 1.5;
-  var JOG = 14;
-  var OFFSET = 130;
+  // ---------- Configuração ----------
+  var BASE_X = 1.5;          // posição horizontal da linha
+  var JOG = 14;              // deslocamento dos itens aninhados
+  var OFFSET = 130;          // distância do topo para considerar o título "atual"
   var TRACK_WIDTH = 1.5;
   var ACTIVE_WIDTH = 3;
   var TRACK_COLOR = 'rgba(148,163,184,0.22)';
   var ACTIVE_COLOR = '#5DADE2';
   var ACTIVE_LIGHT = '#AED6F1';
-  var GLOW = false;
-  var GLOW_COLOR = 'rgba(93,173,226,0.65)';
-  var DURATION = '0.55s';
+  var DURATION = '0.45s';
   var EASING = 'cubic-bezier(.22,1,.36,1)';
+  var MAX_RETRIES = 5;
+  var SAFETY_INTERVAL = 3000; // verificação leve de segurança
 
   var NS = 'http://www.w3.org/2000/svg';
-  var svg = null, trackPath = null, activePath = null, container = null, ro = null;
+
+  // ---------- Estado ----------
+  var svg = null, trackPath = null, activePath = null, gradient = null;
+  var container = null, ro = null;
   var items = [], segs = [], total = 0, current = -1, geoSig = '';
-  var raf = 0, timer = 0, pendingForce = false, retries = 0, interval = 0;
+  var raf = 0, timer = 0, interval = 0, retries = 0;
+  var pendingForce = false, instantNext = false, destroyed = false;
   var listeners = [];
+  var touched = []; // bordas nativas alteradas (para restaurar)
 
-  function log() {
-    if (DEBUG && window.console) {
-      console.log.apply(console, ['[kaori-toc]'].concat(Array.prototype.slice.call(arguments)));
-    }
-  }
-
-  var old = document.getElementById('kaori-toc-style');
-  if (old) old.remove();
+  // ---------- CSS ----------
+  var oldStyle = document.getElementById('kaori-toc-style');
+  if (oldStyle) oldStyle.remove();
   var style = document.createElement('style');
   style.id = 'kaori-toc-style';
   style.textContent =
     '.kaori-toc-svg{position:absolute;top:0;left:0;pointer-events:none;overflow:visible;z-index:1}' +
     '.kaori-toc-animate{transition:stroke-dasharray ' + DURATION + ' ' + EASING + ',' +
     'stroke-dashoffset ' + DURATION + ' ' + EASING + '}' +
-    '.kaori-toc-glow{filter:drop-shadow(0 0 4px ' + GLOW_COLOR + ')}' +
-    '.kaori-toc-link{transition:color .3s ease}' +
+    '.kaori-toc-link{transition:color .25s ease}' +
     '.kaori-toc-current{color:' + ACTIVE_COLOR + ' !important}' +
     '@media (prefers-reduced-motion: reduce){.kaori-toc-animate,.kaori-toc-link{transition:none !important}}';
   document.head.appendChild(style);
 
+  // ---------- Utilidades ----------
   function on(target, type, fn, opts) {
     target.addEventListener(type, fn, opts);
     listeners.push([target, type, fn, opts]);
@@ -69,16 +71,12 @@
   }
 
   function idFor(link) {
-    try {
-      return decodeURIComponent(link.hash.slice(1));
-    } catch (e) {
-      return link.hash.slice(1);
-    }
+    try { return decodeURIComponent(link.hash.slice(1)); }
+    catch (e) { return link.hash.slice(1); }
   }
 
-  // Sempre busca o título "ao vivo": referências guardadas podem ficar velhas
-  // quando a página é re-renderizada, e títulos soltos do DOM contam como "já passados".
-  function headingOf(item) {
+  // Busca o título sempre "ao vivo": referências guardadas ficam velhas em re-renders.
+  function headingRect(item) {
     var el = document.getElementById(item.id);
     if (!el || !el.isConnected) return null;
     var r = el.getBoundingClientRect();
@@ -86,23 +84,75 @@
     return r;
   }
 
-  function geometry(links, parent) {
+  // Uma única leitura de layout por vez (evita layout thrashing).
+  function measure(links, parent) {
     var c = parent.getBoundingClientRect();
-    return Math.round(c.width) + '|' + links.map(function (l) {
-      var r = l.getBoundingClientRect();
-      return Math.round(r.top - c.top + parent.scrollTop) + '/' +
-        Math.round(r.bottom - c.top + parent.scrollTop) + '/' +
-        Math.round(r.left - c.left);
-    }).join(';');
+    if (c.width === 0 && c.height === 0) return null;
+    var st = parent.scrollTop;
+    var rows = [];
+    var minLeft = Infinity;
+    var sig = Math.round(c.width) + '|';
+
+    for (var i = 0; i < links.length; i++) {
+      var r = links[i].getBoundingClientRect();
+      if (r.height <= 0) return null; // TOC oculto ou ainda sem layout
+      rows.push({
+        link: links[i],
+        id: idFor(links[i]),
+        top: r.top - c.top + st,
+        bottom: r.bottom - c.top + st,
+        left: r.left,
+        x: 0
+      });
+      if (r.left < minLeft) minLeft = r.left;
+      sig += Math.round(r.top - c.top + st) + '/' +
+             Math.round(r.bottom - c.top + st) + '/' +
+             Math.round(r.left - c.left) + ';';
+    }
+    rows.forEach(function (row) {
+      row.x = BASE_X + (row.left - minLeft > 6 ? JOG : 0);
+    });
+    return { rows: rows, sig: sig };
+  }
+
+  function sameLinks(rows) {
+    if (rows.length !== items.length) return false;
+    for (var i = 0; i < rows.length; i++) {
+      if (rows[i].link !== items[i].link || !rows[i].link.isConnected) return false;
+      if (rows[i].id !== items[i].id) return false;
+    }
+    return true;
+  }
+
+  // ---------- Borda nativa ----------
+  function restoreNativeLine() {
+    touched.forEach(function (t) {
+      try {
+        if (t[1]) t[0].style.setProperty('border-left-color', t[1], t[2]);
+        else t[0].style.removeProperty('border-left-color');
+      } catch (e) {}
+    });
+    touched = [];
   }
 
   function hideNativeLine(links) {
     var toc = getToc();
+    var seen = [];
     links.forEach(function (link) {
       var el = link;
       while (el) {
-        if (parseFloat(getComputedStyle(el).borderLeftWidth) > 0) {
-          el.style.setProperty('border-left-color', 'transparent', 'important');
+        if (seen.indexOf(el) === -1) {
+          seen.push(el);
+          if (parseFloat(getComputedStyle(el).borderLeftWidth) > 0) {
+            if (!touched.some(function (t) { return t[0] === el; })) {
+              touched.push([
+                el,
+                el.style.getPropertyValue('border-left-color'),
+                el.style.getPropertyPriority('border-left-color')
+              ]);
+            }
+            el.style.setProperty('border-left-color', 'transparent', 'important');
+          }
         }
         if (el === toc) break;
         el = el.parentElement;
@@ -110,6 +160,7 @@
     });
   }
 
+  // ---------- SVG ----------
   function styleStroke(p, width) {
     p.setAttribute('fill', 'none');
     p.setAttribute('stroke-width', String(width));
@@ -117,66 +168,30 @@
     p.setAttribute('stroke-linejoin', 'round');
   }
 
-  function cleanupSvg() {
-    items.forEach(function (it) {
-      if (it.link) it.link.classList.remove('kaori-toc-current');
-    });
-    if (svg) svg.remove();
-    svg = trackPath = activePath = null;
-    items = []; segs = []; total = 0; current = -1; geoSig = '';
-  }
-
-  function cleanup() {
-    cleanupSvg();
-    if (ro) { ro.disconnect(); ro = null; }
-    container = null;
-  }
-
-  function build(links, parent) {
-    cleanupSvg();
-
-    var cRect = parent.getBoundingClientRect();
-    if (cRect.width === 0 && cRect.height === 0) return;
-
+  function createSvg(parent) {
+    removeSvg();
     container = parent;
     if (getComputedStyle(parent).position === 'static') {
       parent.style.position = 'relative';
     }
-
-    var lefts = links.map(function (l) { return l.getBoundingClientRect().left; });
-    var minLeft = Math.min.apply(null, lefts);
-
-    items = links.map(function (l, i) {
-      var r = l.getBoundingClientRect();
-      var nested = lefts[i] - minLeft > 6;
-      return {
-        link: l,
-        id: idFor(l),
-        top: r.top - cRect.top + parent.scrollTop,
-        bottom: r.bottom - cRect.top + parent.scrollTop,
-        x: BASE_X + (nested ? JOG : 0)
-      };
-    });
 
     svg = document.createElementNS(NS, 'svg');
     svg.setAttribute('class', 'kaori-toc-svg');
     svg.setAttribute('aria-hidden', 'true');
 
     var defs = document.createElementNS(NS, 'defs');
-    var grad = document.createElementNS(NS, 'linearGradient');
-    grad.setAttribute('id', 'kaori-toc-grad');
-    grad.setAttribute('gradientUnits', 'userSpaceOnUse');
-    grad.setAttribute('x1', '0');
-    grad.setAttribute('x2', '0');
-    grad.setAttribute('y1', String(items[0].top));
-    grad.setAttribute('y2', String(items[items.length - 1].bottom));
+    gradient = document.createElementNS(NS, 'linearGradient');
+    gradient.setAttribute('id', 'kaori-toc-grad');
+    gradient.setAttribute('gradientUnits', 'userSpaceOnUse');
+    gradient.setAttribute('x1', '0');
+    gradient.setAttribute('x2', '0');
     [[0, ACTIVE_LIGHT], [1, ACTIVE_COLOR]].forEach(function (s) {
       var stop = document.createElementNS(NS, 'stop');
       stop.setAttribute('offset', String(s[0]));
       stop.setAttribute('stop-color', s[1]);
-      grad.appendChild(stop);
+      gradient.appendChild(stop);
     });
-    defs.appendChild(grad);
+    defs.appendChild(gradient);
 
     trackPath = document.createElementNS(NS, 'path');
     activePath = document.createElementNS(NS, 'path');
@@ -184,15 +199,43 @@
     styleStroke(activePath, ACTIVE_WIDTH);
     trackPath.setAttribute('stroke', TRACK_COLOR);
     activePath.setAttribute('stroke', 'url(#kaori-toc-grad)');
+    activePath.setAttribute('class', 'kaori-toc-animate');
 
     svg.appendChild(defs);
     svg.appendChild(trackPath);
     svg.appendChild(activePath);
     parent.appendChild(svg);
 
+    if (typeof ResizeObserver !== 'undefined') {
+      ro = new ResizeObserver(function () { schedule(false, 60); });
+      ro.observe(parent);
+    }
+  }
+
+  function removeSvg() {
+    items.forEach(function (it) {
+      if (it.link) it.link.classList.remove('kaori-toc-current');
+    });
+    if (ro) { ro.disconnect(); ro = null; }
+    if (svg) svg.remove();
+    restoreNativeLine();
+    svg = trackPath = activePath = gradient = null;
+    items = []; segs = []; total = 0; current = -1; geoSig = '';
+  }
+
+  function teardown() {
+    removeSvg();
+    container = null;
+  }
+
+  // Recalcula o caminho SEM destruir o SVG (evita piscar ao re-renderizar).
+  function layout(m) {
+    items = m.rows;
+
     var d = '';
     var prefixes = [];
     var prevEnd = null;
+
     items.forEach(function (it, i) {
       var h = it.bottom - it.top;
       var r = Math.min(JOG, h / 2.5);
@@ -222,113 +265,116 @@
         return trackPath.getTotalLength();
       });
     } catch (e) {
-      log('falha ao medir o caminho', e);
-      cleanupSvg();
-      if (retries++ < 5) schedule(true, 300);
-      return;
+      return fail();
     }
-    trackPath.setAttribute('d', d);
-    activePath.setAttribute('d', d);
-    total = lens[lens.length - 1];
 
+    total = lens[lens.length - 1];
     if (!(total > 0) || lens.some(function (n) { return !isFinite(n); })) {
-      log('medida inválida, tentando de novo');
-      cleanupSvg();
-      if (retries++ < 5) schedule(true, 300);
-      return;
+      return fail();
     }
     retries = 0;
+
+    trackPath.setAttribute('d', d);
+    activePath.setAttribute('d', d);
+    gradient.setAttribute('y1', String(items[0].top));
+    gradient.setAttribute('y2', String(items[items.length - 1].bottom));
+
+    // Tamanho explícito para não gerar barras de rolagem fantasmas
+    svg.setAttribute('width', String(BASE_X * 2 + JOG + ACTIVE_WIDTH));
+    svg.setAttribute('height', String(items[items.length - 1].bottom + 4));
 
     segs = lens.map(function (end, i) {
       return { from: i === 0 ? 0 : lens[i - 1], to: end };
     });
 
-    hideNativeLine(links);
-    geoSig = geometry(links, parent);
+    items.forEach(function (it) { it.link.classList.add('kaori-toc-link'); });
+    hideNativeLine(items.map(function (it) { return it.link; }));
 
-    if (typeof ResizeObserver !== 'undefined') {
-      if (ro) ro.disconnect();
-      ro = new ResizeObserver(function () { schedule(false); });
-      ro.observe(parent);
-    }
-
+    geoSig = m.sig;
     current = -1;
-    activePath.removeAttribute('class');
+    instantNext = true; // redesenha sem animar
     update();
-    // Liga a animação só depois do primeiro desenho
-    setTimeout(function () {
-      if (!activePath) return;
-      activePath.setAttribute('class', 'kaori-toc-animate' + (GLOW ? ' kaori-toc-glow' : ''));
-    }, 60);
-
-    log('construído com', items.length, 'itens');
   }
 
-  function setActive(i) {
-    if (i === current || !segs[i]) return;
+  function fail() {
+    // Mantém o SVG atual; só tenta de novo em breve.
+    geoSig = '';
+    if (retries++ < MAX_RETRIES) schedule(true, 300);
+  }
+
+  function setActive(i, instant) {
+    if (!segs[i] || !activePath) return;
+    if (i === current && !instant) return;
+
+    var prev = current;
     current = i;
     var seg = segs[i];
+
+    if (instant) activePath.style.transition = 'none';
     activePath.style.strokeDasharray = (seg.to - seg.from) + ' ' + (total + 1);
     activePath.style.strokeDashoffset = String(-seg.from);
-    items.forEach(function (it, idx) {
-      it.link.classList.add('kaori-toc-link');
-      it.link.classList.toggle('kaori-toc-current', idx === i);
-    });
-    log('ativo:', i, items[i].id);
+    if (instant) {
+      activePath.getBoundingClientRect(); // força o reflow
+      activePath.style.transition = '';
+    }
+
+    if (prev !== -1 && items[prev]) items[prev].link.classList.remove('kaori-toc-current');
+    items[i].link.classList.add('kaori-toc-current');
   }
 
   function update() {
     raf = 0;
-    if (!items.length || !activePath) return;
+    if (destroyed || !items.length || !activePath) return;
 
     var idx = -1;
     for (var i = 0; i < items.length; i++) {
-      var r = headingOf(items[i]);
+      var r = headingRect(items[i]);
       if (!r) continue;
       if (r.top - OFFSET <= 0) idx = i;
+      else break; // títulos vêm em ordem: o resto está abaixo
     }
     if (idx === -1) idx = 0;
 
+    // Fim da página: ativa o último título visível
     var doc = document.documentElement;
-    var scrollable = doc.scrollHeight - window.innerHeight > 40;
-    if (scrollable && window.scrollY > 0 &&
+    if (doc.scrollHeight - window.innerHeight > 40 && window.scrollY > 0 &&
         window.innerHeight + window.scrollY >= doc.scrollHeight - 4) {
-      var last = headingOf(items[items.length - 1]);
+      var last = headingRect(items[items.length - 1]);
       if (last && last.top < window.innerHeight) idx = items.length - 1;
     }
 
-    setActive(idx);
+    var instant = instantNext;
+    instantNext = false;
+    setActive(idx, instant);
   }
 
   function requestUpdate() {
-    if (!raf) raf = requestAnimationFrame(update);
-  }
-
-  function needsRebuild(links, parent) {
-    if (!svg || !svg.isConnected || parent !== container) return true;
-    if (links.length !== items.length) return true;
-    for (var i = 0; i < links.length; i++) {
-      if (links[i] !== items[i].link || !links[i].isConnected) return true;
-      if (idFor(links[i]) !== items[i].id) return true;
-    }
-    return geometry(links, parent) !== geoSig;
+    if (!raf && !destroyed) raf = requestAnimationFrame(update);
   }
 
   function ensure(force) {
+    if (destroyed) return;
     try {
       var links = getLinks();
-      if (!links.length) { if (svg || container) cleanup(); return; }
+      if (!links.length) { if (svg || container) teardown(); return; }
+
       var parent = commonAncestor(links);
       if (!parent) return;
-      if (force || needsRebuild(links, parent)) {
-        build(links, parent);
+
+      var m = measure(links, parent);
+      if (!m) return; // sem layout ainda; o observer/intervalo tenta de novo
+
+      var fresh = !svg || !svg.isConnected || parent !== container;
+      if (fresh) createSvg(parent);
+
+      if (fresh || force || m.sig !== geoSig || !sameLinks(m.rows)) {
+        layout(m);
       } else {
         requestUpdate();
       }
     } catch (e) {
-      log('erro, reiniciando', e);
-      cleanup();
-      if (retries++ < 5) schedule(true, 300);
+      teardown();
+      if (retries++ < MAX_RETRIES) schedule(true, 300);
     }
   }
 
@@ -342,12 +388,14 @@
     }, delay == null ? 120 : delay);
   }
 
-  // capture: true pega a rolagem de qualquer elemento, não só da janela
+  // ---------- Eventos ----------
+  // capture: pega a rolagem de qualquer elemento, não só da janela
   on(window, 'scroll', requestUpdate, { passive: true, capture: true });
   on(window, 'resize', function () { schedule(true); });
   on(window, 'load', function () { schedule(true); });
-  on(window, 'hashchange', function () { requestUpdate(); schedule(false); });
+  on(window, 'pageshow', function () { schedule(true); });
   on(window, 'popstate', function () { schedule(true); });
+  on(window, 'hashchange', function () { requestUpdate(); schedule(false); });
   on(document, 'visibilitychange', function () {
     if (document.visibilityState === 'visible') schedule(false);
   });
@@ -356,23 +404,33 @@
     document.fonts.ready.then(function () { schedule(true); });
   }
 
-  // Navegação entre páginas (o site troca o conteúdo sem recarregar)
-  var mo = new MutationObserver(function () { schedule(false); });
+  // Navegação entre páginas (o site troca o conteúdo sem recarregar).
+  // Ignora as mutações causadas pelo próprio SVG.
+  var mo = new MutationObserver(function (records) {
+    var relevant = records.some(function (rec) {
+      var nodes = Array.prototype.slice.call(rec.addedNodes)
+        .concat(Array.prototype.slice.call(rec.removedNodes));
+      return nodes.some(function (n) { return n !== svg; });
+    });
+    if (relevant) schedule(false, 150);
+  });
   mo.observe(document.body, { childList: true, subtree: true });
 
   interval = setInterval(function () {
     if (document.visibilityState === 'visible') ensure(false);
-  }, 1500);
+  }, SAFETY_INTERVAL);
 
   window.__kaoriTocDestroy = function () {
+    destroyed = true;
     clearTimeout(timer);
     clearInterval(interval);
     if (raf) cancelAnimationFrame(raf);
     mo.disconnect();
     listeners.forEach(function (l) { l[0].removeEventListener(l[1], l[2], l[3]); });
     listeners = [];
-    cleanup();
+    teardown();
     style.remove();
+    delete window.__kaoriTocDestroy;
   };
 
   schedule(true, 0);
