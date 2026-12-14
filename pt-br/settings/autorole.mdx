@@ -1,0 +1,59 @@
+---
+title: Cargos Automáticos
+description: Como configurar os cargos que a Kaori atribui a usuários e aplicativos quando entram no servidor.
+icon: "user-tag"
+---
+
+## Como funciona?
+
+A Kaori pode atribuir um cargo automaticamente a cada novo membro do servidor. Você pode configurar um cargo para **usuários** (`user`) e outro para **aplicativos** (`app`), como bots.
+
+As duas configurações são independentes. Se você configurar apenas `user`, por exemplo, os bots que entrarem no servidor não receberão esse cargo.
+
+## Permissões necessárias
+
+Você precisa da permissão **Gerenciar cargos** para usar `k!autorole`. A Kaori também precisa dessa permissão para atribuir os cargos.
+
+Na hierarquia do servidor, coloque o cargo que você quer atribuir **abaixo** do seu cargo mais alto e do cargo mais alto da Kaori. Se você for o dono do servidor, só precisa verificar a posição do cargo da Kaori.
+
+## Ações disponíveis
+
+| Ação | Para que serve? |
+| - | - |
+| `k!autorole` | Mostra os cargos configurados para usuários e aplicativos. |
+| `k!autorole user <@cargo>` | Define o cargo dos novos usuários. |
+| `k!autorole app <@cargo>` | Define o cargo dos novos aplicativos. |
+
+Você pode usar a **menção do cargo** ou apenas o **ID**. Escolha um cargo deste servidor que não seja `@everyone`.
+
+### Configurar o cargo dos usuários
+
+Para que novos usuários recebam o cargo **Membro**, mencione esse cargo no comando:
+
+```text
+k!autorole user @Membro
+```
+
+### Configurar o cargo dos aplicativos
+
+Para que novos bots recebam um cargo diferente, use `app`. Neste exemplo, substitua o número pelo ID do cargo dos bots:
+
+```text
+k!autorole app 123456789012345678
+```
+
+### Conferir ou trocar um cargo
+
+Use `k!autorole` e confira os campos **Usuários** e **Aplicativos**. Para trocar um cargo, repita o comando correspondente com a nova menção ou o novo ID.
+
+A alteração vale apenas para as próximas entradas. A Kaori não remove o cargo antigo nem atribui o novo a quem já está no servidor.
+
+## Por que a Kaori não consegue atribuir um cargo?
+
+Se aparecer um aviso em `k!autorole`, confira os dois campos do painel:
+
+- **Cargo excluído:** configure outro cargo para o mesmo tipo de membro.
+- **Falta de permissão:** confira se a Kaori ainda tem a permissão **Gerenciar cargos**.
+- **Hierarquia:** mova o cargo mais alto da Kaori para cima dos cargos automáticos.
+
+Use `k!autorole` novamente para verificar se o aviso desapareceu.
