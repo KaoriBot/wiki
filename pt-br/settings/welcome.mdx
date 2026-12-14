@@ -89,6 +89,8 @@ k!welcome status
 
 O status mostra a entrada e a saída separadamente, então você pode conferir cada configuração sem precisar testar.
 
+O campo **Deletar em:** mostra o tempo configurado de forma legível, como `1 minuto e 30 segundos`.
+
 ### Desativar o envio
 
 Para parar de enviar a mensagem sem apagar o conteúdo que já foi configurado:
@@ -131,6 +133,7 @@ k!welcome leave --content "Até mais, {user.name}." --title "Até logo!" --descr
 | `--color` | Define a cor da embed em hexadecimal, como `#5DADE2`. |
 | `--image` | Define a imagem principal da embed. Deve ser uma URL. |
 | `--thumbnail` | Define a miniatura da embed. Deve ser uma URL. |
+| `--delete-after` | Apaga a mensagem depois do tempo informado. Mínimo de 3 segundos e máximo de 1 dia. |
 
 ### Flags de autor e rodapé
 
@@ -158,6 +161,20 @@ Se o valor final ficar vazio ou inválido, aquele campo é omitido da embed. Por
 - `--thumbnail {user.avatar}` não mostra a miniatura se o usuário não tiver avatar.
 - `--image {guild.icon}` não mostra a imagem se o servidor não tiver ícone.
 - Se nenhum campo restar, a embed inteira não é enviada.
+
+### Apagar a mensagem depois de um tempo
+
+Use `--delete-after` para apagar a mensagem automaticamente depois do tempo informado:
+
+```text
+k!welcome join --delete-after 1m
+k!welcome join --delete-after 1m30s
+k!welcome leave --delete-after 1d
+```
+
+Aceita `ms`, `s`, `m`, `h` e `d`, inclusive combinações como `1h30m`. O mínimo é **3 segundos** e o máximo é **1 dia**. Para desativar, use `0`, `off` ou `none`.
+
+O agendamento é salvo no banco de dados, então a mensagem continua programada para ser apagada mesmo se a Kaori reiniciar antes do horário.
 
 ## Importar uma mensagem JSON
 
@@ -220,3 +237,4 @@ Os placeholders podem ser usados no `--content` e em qualquer texto da embed.
 | `--description` | 4.096 caracteres |
 | `--author.text` | 256 caracteres |
 | `--footer.text` | 2.048 caracteres |
+| `--delete-after` | 3 segundos a 1 dia |

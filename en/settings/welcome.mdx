@@ -89,6 +89,8 @@ k!welcome status
 
 The status shows joins and leaves separately, so you can check each configuration without sending a test.
 
+The **Deletar em:** field shows the configured delay in a readable format, such as `1 minute and 30 seconds`.
+
 ### Disable sending
 
 To stop sending a message without deleting its configured content:
@@ -131,6 +133,7 @@ k!welcome leave --content "See you, {user.name}." --title "Goodbye!" --descripti
 | `--color` | Defines the embed color in hexadecimal, such as `#5DADE2`. |
 | `--image` | Defines the embed's main image. Must be a URL. |
 | `--thumbnail` | Defines the embed thumbnail. Must be a URL. |
+| `--delete-after` | Deletes the message after the specified time. Minimum of 3 seconds and maximum of 1 day. |
 
 ### Author and footer flags
 
@@ -158,6 +161,20 @@ If the final value is empty or invalid, that field is omitted from the embed. Fo
 - `--thumbnail {user.avatar}` does not show a thumbnail if the user has no avatar.
 - `--image {guild.icon}` does not show an image if the server has no icon.
 - If no fields remain, the entire embed is not sent.
+
+### Delete the message after a delay
+
+Use `--delete-after` to delete the message automatically after the specified time:
+
+```text
+k!welcome join --delete-after 1m
+k!welcome join --delete-after 1m30s
+k!welcome leave --delete-after 1d
+```
+
+It accepts `ms`, `s`, `m`, `h`, and `d`, including combinations such as `1h30m`. The minimum is **3 seconds** and the maximum is **1 day**. To disable it, use `0`, `off`, or `none`.
+
+The schedule is stored in the database, so the message remains scheduled for deletion even if Kaori restarts before the configured time.
 
 ## Import a JSON message
 
@@ -220,3 +237,4 @@ Placeholders can be used in `--content` and in any text inside the embed.
 | `--description` | 4,096 characters |
 | `--author.text` | 256 characters |
 | `--footer.text` | 2,048 characters |
+| `--delete-after` | 3 seconds to 1 day |
