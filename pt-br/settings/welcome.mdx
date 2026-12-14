@@ -1,0 +1,222 @@
+---
+title: Entradas e Saídas
+description: Como configurar as mensagens de entrada e saída da Kaori, com ações, flags, variáveis e importação/exportação de JSON.
+icon: "door-open"
+---
+
+## Como funciona?
+
+A Kaori pode enviar uma mensagem sempre que alguém **entrar** ou **sair** do servidor. Cada tipo de mensagem é configurado separadamente e pode ter **conteúdo**, **embed** e um **canal** próprio.
+
+- **Entrada (`join`):** mensagem enviada quando um membro entra no servidor.
+- **Saída (`leave`):** mensagem enviada quando um membro sai do servidor.
+
+As duas usam as mesmas ações, flags e variáveis. A única diferença é qual mensagem será configurada, enviada ou exportada.
+
+## Ações disponíveis
+
+O comando base é `k!welcome`. Sem nenhuma ação, a Kaori mostra o usage com todas as opções disponíveis.
+
+| Ação | Para que serve? |
+| - | - |
+| `k!welcome join` | Configura a mensagem de entrada. |
+| `k!welcome leave` | Configura a mensagem de saída. |
+| `k!welcome join disable` | Para de enviar a mensagem de entrada. |
+| `k!welcome leave disable` | Para de enviar a mensagem de saída. |
+| `k!welcome status` | Mostra o status das mensagens de entrada e saída. |
+| `k!welcome variables` | Lista todas as variáveis que podem ser usadas. |
+
+Tanto `join` quanto `leave` aceitam as ações abaixo.
+
+### Definir o canal
+
+Define em qual canal a mensagem será enviada. O canal precisa ser um canal de texto do mesmo servidor.
+
+```text
+k!welcome join channel <#channel>
+k!welcome leave channel <#channel>
+```
+
+**Exemplo:** `k!welcome join channel <#123456789012345678>`.
+
+Você pode informar a **menção do canal** ou apenas o **ID**.
+
+### Pré-visualizar a mensagem
+
+Mostra somente a mensagem configurada, com as variáveis substituídas pelo usuário que executou o comando e pelo servidor atual. Nenhuma mensagem extra é enviada junto.
+
+```text
+k!welcome join preview
+k!welcome leave preview
+```
+
+### Enviar uma mensagem de teste
+
+Envia a mensagem configurada no canal definido, usando o usuário que executou o comando e o servidor atual. Se o canal ou a mensagem ainda não tiverem sido configurados, a Kaori avisa.
+
+```text
+k!welcome join test
+k!welcome leave test
+```
+
+A Kaori precisa ter permissão para enviar mensagens e embeds no canal configurado.
+
+### Exportar a mensagem
+
+Baixa a mensagem configurada como um arquivo `.json`, sem renderizar as variáveis. O arquivo pode ser importado novamente depois.
+
+```text
+k!welcome join export
+k!welcome leave export
+```
+
+Os arquivos são enviados como `welcome-join.json` e `welcome-leave.json`.
+
+### Ver o status
+
+Mostra um resumo das duas mensagens: se o envio está ativado, qual canal está definido e se existe uma mensagem salva.
+
+```text
+k!welcome status
+```
+
+| Estado | O que significa? |
+| - | - |
+| **Ativado** | Existe canal definido e mensagem configurada. A Kaori vai enviar a mensagem. |
+| **Desativado** | A mensagem está salva, mas não há canal definido. Nada é enviado. |
+| **Não envia (mensagem vazia)** | Existe canal definido, mas a mensagem está vazia. Nada é enviado. |
+| **Não configurado** | Não há canal nem mensagem configurados. |
+
+O status mostra a entrada e a saída separadamente, então você pode conferir cada configuração sem precisar testar.
+
+### Desativar o envio
+
+Para parar de enviar a mensagem sem apagar o conteúdo que já foi configurado:
+
+```text
+k!welcome join disable
+k!welcome leave disable
+```
+
+A mensagem continua salva e pode ser vista com `preview` ou exportada com `export`. O canal é removido; para voltar a enviar, defina o canal novamente com `k!welcome join channel <#channel>` ou `k!welcome leave channel <#channel>`.
+
+## Atualizar a mensagem
+
+Para atualizar a mensagem, use `join` ou `leave` seguido das flags. Apenas os campos informados são alterados; o restante da configuração é preservado.
+
+```text
+k!welcome join [flags]
+k!welcome leave [flags]
+```
+
+**Exemplo de entrada:**
+
+```text
+k!welcome join --content "Olá {@user}! Seja bem-vindo(a) ao {guild.name}." --title "Bem-vindo(a)!" --description "Agora somos {guild.size} membros." --thumbnail {user.avatar} --color "#5DADE2" --footer.text "Kaori" --timestamp
+```
+
+**Exemplo de saída:**
+
+```text
+k!welcome leave --content "Até mais, {user.name}." --title "Até logo!" --description "Você saiu de {guild.name}." --color "#E74C3C"
+```
+
+### Flags de conteúdo e embed
+
+| Flag | Para que serve? |
+| - | - |
+| `--content` | Define o texto que fica fora da embed. |
+| `--title` | Define o título da embed. |
+| `--description` | Define a descrição da embed. |
+| `--color` | Define a cor da embed em hexadecimal, como `#5DADE2`. |
+| `--image` | Define a imagem principal da embed. Deve ser uma URL. |
+| `--thumbnail` | Define a miniatura da embed. Deve ser uma URL. |
+
+### Flags de autor e rodapé
+
+| Flag | Para que serve? |
+| - | - |
+| `--author.text` | Define o nome exibido no autor da embed. |
+| `--author.url` | Define a URL do autor da embed. |
+| `--author.icon` | Define o ícone do autor da embed. Deve ser uma URL. |
+| `--footer.text` | Define o texto do rodapé da embed. |
+| `--footer.icon` | Define o ícone do rodapé da embed. Deve ser uma URL. |
+| `--timestamp` | Exibe a data e hora atual na embed. Use `--timestamp=false` para desativar. |
+
+Para usar `--author.url` ou `--author.icon`, o autor precisa ter um nome definido em `--author.text`. Da mesma forma, `--footer.icon` exige um texto em `--footer.text`.
+
+Valores com espaços podem ser colocados entre aspas para evitar ambiguidade. Aspas envolvendo todo o valor são usadas para agrupar e são removidas; aspas dentro do texto são mantidas, como em `--description Oi, pode me chamar de "kao"`.
+
+Para quebrar linha no `--content` ou no `--description`, use `\n`. Nas outras flags, o `\n` não é interpretado e permanece como texto.
+
+### URLs com variáveis
+
+As flags de URL aceitam `{user.avatar}` e `{guild.icon}`. A URL só é validada depois que as variáveis são substituídas.
+
+Se o valor final ficar vazio ou inválido, aquele campo é omitido da embed. Por exemplo:
+
+- `--thumbnail {user.avatar}` não mostra a miniatura se o usuário não tiver avatar.
+- `--image {guild.icon}` não mostra a imagem se o servidor não tiver ícone.
+- Se nenhum campo restar, a embed inteira não é enviada.
+
+## Importar uma mensagem JSON
+
+Você pode configurar a mensagem anexando um arquivo `.json` ao comando `join` ou `leave`, sem passar flags:
+
+```text
+k!welcome join
+k!welcome leave
+```
+
+O JSON aceita `content` e `embed` (ou `embeds` com apenas uma embed). O formato exportado pelo `export` já pode ser importado novamente.
+
+```json
+{
+  "content": "Bem-vindo(a), {@user}!",
+  "embed": {
+    "title": "Chegou gente nova!",
+    "description": "Agora somos {guild.size} membros.",
+    "color": "#5DADE2",
+    "thumbnail": "{user.avatar}",
+    "footer": {
+      "text": "Kaori"
+    },
+    "timestamp": true
+  }
+}
+```
+
+Regras da importação:
+
+- Use o arquivo JSON **ou** as flags, não os dois juntos.
+- Apenas uma embed é aceita.
+- O campo `fields` não é suportado.
+- As URLs também aceitam `{user.avatar}` e `{guild.icon}`.
+- Se o JSON não tiver conteúdo nem embed, a importação é recusada.
+
+## Placeholders
+
+Os placeholders podem ser usados no `--content` e em qualquer texto da embed.
+
+| Placeholder | Significado |
+| - | - |
+| `{@user}` ou `{user}` | Menção do membro. |
+| `{user.name}` | Nome de usuário do membro. |
+| `{user.id}` | ID do membro. |
+| `{user.avatar}` | URL do avatar do membro; fica vazio se ele não tiver avatar. |
+| `{user.tag}` | Nome de usuário e discriminador, como `nome#0000`. |
+| `{user.discriminator}` | Discriminador do membro. |
+| `{guild.size}` | Quantidade de membros do servidor. |
+| `{guild.name}` | Nome do servidor. |
+| `{guild.id}` | ID do servidor. |
+| `{guild.icon}` | URL do ícone do servidor; fica vazio se ele não tiver ícone. |
+
+## Limites
+
+| Campo | Limite |
+| - | - |
+| `--content` | 2.000 caracteres |
+| `--title` | 256 caracteres |
+| `--description` | 4.096 caracteres |
+| `--author.text` | 256 caracteres |
+| `--footer.text` | 2.048 caracteres |

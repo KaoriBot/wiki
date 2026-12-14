@@ -1,0 +1,222 @@
+---
+title: Welcomes & Goodbyes
+description: How to configure Kaori's join and leave messages, with actions, flags, variables, and JSON import/export.
+icon: "door-open"
+---
+
+## How it works
+
+Kaori can send a message whenever someone **joins** or **leaves** the server. Each message type is configured separately and can have its own **content**, **embed**, and **channel**.
+
+- **Join:** the message sent when a member joins the server.
+- **Leave:** the message sent when a member leaves the server.
+
+Both use the same actions, flags, and variables. The only difference is which message is configured, sent, or exported.
+
+## Available actions
+
+The base command is `k!welcome`. Without an action, Kaori shows the usage with every available option.
+
+| Action | What is it for? |
+| - | - |
+| `k!welcome join` | Configures the join message. |
+| `k!welcome leave` | Configures the leave message. |
+| `k!welcome join disable` | Stops sending the join message. |
+| `k!welcome leave disable` | Stops sending the leave message. |
+| `k!welcome status` | Shows the status of the join and leave messages. |
+| `k!welcome variables` | Lists every variable you can use. |
+
+Both `join` and `leave` accept the actions below.
+
+### Set the channel
+
+Defines which channel will receive the message. It must be a text channel in the same server.
+
+```text
+k!welcome join channel <#channel>
+k!welcome leave channel <#channel>
+```
+
+**Example:** `k!welcome join channel <#123456789012345678>`.
+
+You can use the **channel mention** or just the **channel ID**.
+
+### Preview the message
+
+Shows only the configured message, with variables replaced by the user who ran the command and the current server. No extra message is sent along with it.
+
+```text
+k!welcome join preview
+k!welcome leave preview
+```
+
+### Send a test message
+
+Sends the configured message to the configured channel, using the user who ran the command and the current server. If the channel or message has not been configured yet, Kaori tells you.
+
+```text
+k!welcome join test
+k!welcome leave test
+```
+
+Kaori needs permission to send messages and embeds in the configured channel.
+
+### Export the message
+
+Downloads the configured message as a `.json` file without rendering variables. The file can be imported again later.
+
+```text
+k!welcome join export
+k!welcome leave export
+```
+
+The files are sent as `welcome-join.json` and `welcome-leave.json`.
+
+### View the status
+
+Shows a summary of both messages: whether sending is enabled, which channel is set, and whether a message is saved.
+
+```text
+k!welcome status
+```
+
+| State | What does it mean? |
+| - | - |
+| **Active** | A channel and a message are configured. Kaori will send the message. |
+| **Disabled** | The message is saved, but no channel is set. Nothing is sent. |
+| **Not sending (empty message)** | A channel is set, but the message is empty. Nothing is sent. |
+| **Not configured** | Neither a channel nor a message is configured. |
+
+The status shows joins and leaves separately, so you can check each configuration without sending a test.
+
+### Disable sending
+
+To stop sending a message without deleting its configured content:
+
+```text
+k!welcome join disable
+k!welcome leave disable
+```
+
+The message stays saved and can still be viewed with `preview` or exported with `export`. The channel is removed; to start sending again, set the channel once more with `k!welcome join channel <#channel>` or `k!welcome leave channel <#channel>`.
+
+## Update the message
+
+To update the message, use `join` or `leave` followed by flags. Only the fields you provide are changed; the rest of the configuration is preserved.
+
+```text
+k!welcome join [flags]
+k!welcome leave [flags]
+```
+
+**Join example:**
+
+```text
+k!welcome join --content "Hello {@user}! Welcome to {guild.name}." --title "Welcome!" --description "We are now {guild.size} members." --thumbnail {user.avatar} --color "#5DADE2" --footer.text "Kaori" --timestamp
+```
+
+**Leave example:**
+
+```text
+k!welcome leave --content "See you, {user.name}." --title "Goodbye!" --description "You left {guild.name}." --color "#E74C3C"
+```
+
+### Content and embed flags
+
+| Flag | What is it for? |
+| - | - |
+| `--content` | Defines the text outside the embed. |
+| `--title` | Defines the embed title. |
+| `--description` | Defines the embed description. |
+| `--color` | Defines the embed color in hexadecimal, such as `#5DADE2`. |
+| `--image` | Defines the embed's main image. Must be a URL. |
+| `--thumbnail` | Defines the embed thumbnail. Must be a URL. |
+
+### Author and footer flags
+
+| Flag | What is it for? |
+| - | - |
+| `--author.text` | Defines the name shown in the embed author. |
+| `--author.url` | Defines the embed author URL. |
+| `--author.icon` | Defines the embed author icon. Must be a URL. |
+| `--footer.text` | Defines the embed footer text. |
+| `--footer.icon` | Defines the embed footer icon. Must be a URL. |
+| `--timestamp` | Shows the current date and time in the embed. Use `--timestamp=false` to disable it. |
+
+To use `--author.url` or `--author.icon`, the author must have a name set with `--author.text`. Likewise, `--footer.icon` requires text set with `--footer.text`.
+
+Values containing spaces can be wrapped in quotes to avoid ambiguity. Quotes wrapping the whole value are used for grouping and are removed; quotes inside the text are kept, as in `--description Hello, you can call me "kao"`.
+
+To break a line in `--content` or `--description`, use `\n`. In other flags, `\n` is not interpreted and remains as text.
+
+### URLs with variables
+
+URL flags accept `{user.avatar}` and `{guild.icon}`. The URL is only validated after variables are replaced.
+
+If the final value is empty or invalid, that field is omitted from the embed. For example:
+
+- `--thumbnail {user.avatar}` does not show a thumbnail if the user has no avatar.
+- `--image {guild.icon}` does not show an image if the server has no icon.
+- If no fields remain, the entire embed is not sent.
+
+## Import a JSON message
+
+You can configure the message by attaching a `.json` file to the `join` or `leave` command without passing flags:
+
+```text
+k!welcome join
+k!welcome leave
+```
+
+The JSON accepts `content` and `embed` (or `embeds` with exactly one embed). The format exported by `export` can be imported again as-is.
+
+```json
+{
+  "content": "Welcome, {@user}!",
+  "embed": {
+    "title": "Someone new arrived!",
+    "description": "We are now {guild.size} members.",
+    "color": "#5DADE2",
+    "thumbnail": "{user.avatar}",
+    "footer": {
+      "text": "Kaori"
+    },
+    "timestamp": true
+  }
+}
+```
+
+Import rules:
+
+- Use the JSON file **or** flags, not both together.
+- Only one embed is accepted.
+- The `fields` field is not supported.
+- URLs also accept `{user.avatar}` and `{guild.icon}`.
+- If the JSON has neither content nor an embed, the import is rejected.
+
+## Placeholders
+
+Placeholders can be used in `--content` and in any text inside the embed.
+
+| Placeholder | Meaning |
+| - | - |
+| `{@user}` or `{user}` | Member mention. |
+| `{user.name}` | Member username. |
+| `{user.id}` | Member ID. |
+| `{user.avatar}` | Member avatar URL; empty if the member has no avatar. |
+| `{user.tag}` | Username and discriminator, such as `name#0000`. |
+| `{user.discriminator}` | Member discriminator. |
+| `{guild.size}` | Server member count. |
+| `{guild.name}` | Server name. |
+| `{guild.id}` | Server ID. |
+| `{guild.icon}` | Server icon URL; empty if the server has no icon. |
+
+## Limits
+
+| Field | Limit |
+| - | - |
+| `--content` | 2,000 characters |
+| `--title` | 256 characters |
+| `--description` | 4,096 characters |
+| `--author.text` | 256 characters |
+| `--footer.text` | 2,048 characters |
