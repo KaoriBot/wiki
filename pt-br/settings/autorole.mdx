@@ -12,9 +12,11 @@ As duas configurações são independentes. Se você configurar apenas `user`, p
 
 ## Permissões necessárias
 
-Você precisa da permissão **Gerenciar cargos** para usar `k!autorole`. A Kaori também precisa dessa permissão para atribuir os cargos.
+Você e a Kaori precisam da permissão **Gerenciar cargos** no servidor. **Administrador** já inclui essa permissão, mas não dispensa a verificação da hierarquia.
 
 Na hierarquia do servidor, coloque o cargo que você quer atribuir **abaixo** do seu cargo mais alto e do cargo mais alto da Kaori. Se você for o dono do servidor, só precisa verificar a posição do cargo da Kaori.
+
+O cargo de aplicativo da Kaori também conta para a hierarquia. Por exemplo, se o cargo **Kaori** estiver acima de **Membro**, a Kaori pode atribuir **Membro** mesmo que receba **Gerenciar cargos** de outro cargo mais baixo.
 
 ## Ações disponíveis
 
@@ -59,7 +61,7 @@ A alteração vale apenas para as próximas entradas. A Kaori não remove o carg
 Se aparecer um aviso em `k!autorole`, confira os dois campos do painel:
 
 - **Cargo excluído:** configure outro cargo para o mesmo tipo de membro.
-- **Falta de permissão:** confira se a Kaori ainda tem a permissão **Gerenciar cargos**.
-- **Hierarquia:** mova o cargo mais alto da Kaori para cima dos cargos automáticos.
+- **Falta de permissão:** confira se a Kaori tem **Gerenciar cargos** ou **Administrador** no servidor.
+- **Hierarquia:** ao configurar um cargo, confira qual cargo a Kaori identifica como o mais alto dela no aviso. Nas configurações de cargos do servidor, mova esse cargo para cima do cargo que você quer atribuir.
 
 Use `k!autorole` novamente para verificar se o aviso desapareceu.

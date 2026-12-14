@@ -12,9 +12,11 @@ The two settings are independent. If you only configure `user`, for example, bot
 
 ## Required permissions
 
-You need the **Manage Roles** permission to use `k!autorole`. Kaori also needs this permission to assign roles.
+You and Kaori both need **Manage Roles** on the server. **Administrator** includes this permission, but the role hierarchy still applies.
 
 In the server's role hierarchy, place the role you want to assign **below** both your highest role and Kaori's highest role. If you own the server, you only need to check Kaori's position.
+
+Kaori's app role counts toward the hierarchy. For example, if **Kaori** is above **Member**, Kaori can assign **Member** even if a lower role grants **Manage Roles**.
 
 ## Available actions
 
@@ -59,7 +61,7 @@ The change only applies to future joins. Kaori won't remove the old role or assi
 If `k!autorole` displays a warning, check both fields in the panel:
 
 - **Deleted role:** set a new role for the same member type.
-- **Missing permission:** check that Kaori still has the **Manage Roles** permission.
-- **Role hierarchy:** move Kaori's highest role above the automatic roles.
+- **Missing permission:** check that Kaori has **Manage Roles** or **Administrator** on the server.
+- **Role hierarchy:** when you configure a role, check which role Kaori identifies as its highest in the warning. In your server's role settings, move that role above the one you want Kaori to assign.
 
 Run `k!autorole` again to check that the warning is gone.
