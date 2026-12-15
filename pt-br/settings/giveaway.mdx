@@ -10,11 +10,11 @@ Para criar um sorteio é bem simples! Basta utilizar o comando `k!giveaway creat
 Além dos argumentos obrigatórios, temos os que são *opcionais* e que servem para **personalizar a mensagem** e **definir requisitos** do sorteio.
 
 ### Argumentos
-Agora, iremos entender como funciona cada argumento do `k!giveaway create`, abaixo terá a lista dos argumentos. Lembrando que para criar um sorteio, usa: `k!giveaway create [#channel] <duration> <winners> <prize> [options]`
+Agora, iremos entender como funciona cada argumento do `k!giveaway create`, abaixo terá a lista dos argumentos. Lembrando que para criar um sorteio, usa: `k!giveaway create [channel] <duration> <winners> <prize> [options]`
 
 | Argumento | Pra que serve? |
 | - | - |
-| `[#channel]` | Define onde o sorteio será criado, caso não informado, cria no canal onde o comando foi executado. |
+| `[channel]` | Define onde o sorteio será criado, caso não informado, cria no canal onde o comando foi executado. |
 | `<duration>` | Define o tempo de duração do sorteio, e deve ser informado assim: **1m**, **1d**, **1d12h**, **1w**. |
 | `<winners>` | Define a quantidade de ganhadores daquele sorteio, deve ser um **número inteiro**, como: **1**, **2**, **3**... |
 | `<prize>` | Define o nome do sorteio, por exemplo: *Sorteio de Plutonium*. |
@@ -47,7 +47,7 @@ Todos os requisitos definidos no sorteio, são verificados antes de qualquer pes
 | `--account-age` | Define há quanto tempo a conta do usuário tem que ter para poder participar, por exemplo: `--account-age 1mo`. |
 
 ## Como sortear novamente?
-Para sortear um sorteio novamente, basta utilizar o comando `k!giveaway reroll <gid|messageUrl>`. Veja abaixo como utilizar:
+Para sortear novamente, use `k!giveaway reroll <giveaway>` com o ID do sorteio ou o link da mensagem:
 ### Argumentos
 | Argumento | Pra que serve? |
 | - | - |
@@ -59,7 +59,7 @@ Para sortear um sorteio novamente, basta utilizar o comando `k!giveaway reroll <
 - Usando a URL da mensagem: `k!giveaway reroll https://fluxer.com/channels/123.../321.../312...`
 
 ## Como cancelar um sorteio?
-Para cancelar um sorteio, basta utilizar o comando `k!giveaway cancel <gid|messageUrl>`. Veja abaixo como utilizar:
+Para cancelar um sorteio, use `k!giveaway cancel <giveaway>` com o ID do sorteio ou o link da mensagem:
 ### Argumentos
 | Argumento | Pra que serve? |
 | - | - |
